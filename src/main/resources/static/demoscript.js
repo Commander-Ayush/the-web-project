@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // 1. Client Data Injection (static fallback)
+    // 1. Client Data Injection (static fallback / Thymeleaf CLIENT_DATA)
     const data = window.CLIENT_DATA || {};
     if (data.businessName) {
         const siteLogo = document.getElementById("site-logo");
@@ -32,7 +32,14 @@ document.addEventListener("DOMContentLoaded", function () {
         return div.innerHTML;
     }
 
-    // 1b. Live company info from the backend.
+    function getInitials(name) {
+        const parts = String(name || "A").trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return "CL";
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    // 1b. Live company info from the backend (when Api.getCompany is provided).
     if (typeof Api !== "undefined" && Api.getCompany) {
         Api.getCompany()
             .then((company) => {
@@ -69,12 +76,38 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     }
 
-    // 2. Mobile Nav Toggle
+    // 2. Navbar Scroll Polish & Mobile Nav Toggle
+    const navbar = document.getElementById("navbar");
     const navToggle = document.getElementById("nav-toggle");
     const navMenu = document.getElementById("nav-menu");
+
+    function updateNavbarScroll() {
+        if (!navbar) return;
+        navbar.classList.toggle("scrolled", window.scrollY > 12);
+    }
+    updateNavbarScroll();
+    window.addEventListener("scroll", updateNavbarScroll, { passive: true });
+
+    function closeMobileNav() {
+        if (!navMenu || !navToggle) return;
+        navMenu.classList.remove("active");
+        navToggle.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+    }
+
     if (navToggle && navMenu) {
         navToggle.addEventListener("click", () => {
-            navMenu.classList.toggle("active");
+            const isOpen = navMenu.classList.toggle("active");
+            navToggle.classList.toggle("is-open", isOpen);
+            navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navMenu.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", closeMobileNav);
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeMobileNav();
         });
     }
 
@@ -86,7 +119,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 entry.target.classList.add("active");
             }
         });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     reveals.forEach(el => observer.observe(el));
 
     const glareCard = document.getElementById('glareCard');
@@ -102,14 +135,14 @@ document.addEventListener("DOMContentLoaded", function () {
         glareObserver.observe(glareCard);
     }
 
-    // 4. Hero Plexus Interactive Background
-    // 4. Plexus background — particles live in PAGE coordinates, so they scroll with content
+    // 4. Subtle Architectural Ambient Canvas (respects reduced motion)
     const canvas = document.getElementById("plexus-canvas");
-    if (canvas) {
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (canvas && !prefersReducedMotion) {
         const ctx = canvas.getContext("2d");
-        const LINK_DIST = 120;
-        const DENSITY = 1 / 17000;
-        const MAX_PARTICLES = 220;
+        const LINK_DIST = 115;
+        const DENSITY = 1 / 38000;
+        const MAX_PARTICLES = 90;
 
         let width = 0, height = 0, worldHeight = 0;
         const particles = [];
@@ -117,10 +150,10 @@ document.addEventListener("DOMContentLoaded", function () {
         function makeParticle(yMin, yMax) {
             return {
                 x: Math.random() * width,
-                y: yMin + Math.random() * (yMax - yMin),
-                vx: (Math.random() - 0.5) * 0.6,
-                vy: (Math.random() - 0.5) * 0.6,
-                radius: Math.random() * 2 + 1
+                y: yMin + Math.random() * Math.max(1, yMax - yMin),
+                vx: (Math.random() - 0.5) * 0.28,
+                vy: (Math.random() - 0.5) * 0.28,
+                radius: Math.random() * 1.4 + 0.8
             };
         }
 
@@ -158,9 +191,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             }
 
-            ctx.fillStyle = '#1e293b';
-            ctx.strokeStyle = 'rgba(30, 41, 59, 0.12)';
-            ctx.lineWidth = 0.5;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.065)';
+            ctx.lineWidth = 0.6;
 
             for (let i = 0; i < visible.length; i++) {
                 const a = visible[i];
@@ -190,14 +223,41 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // 5. Services Carousel (Symmetrical Centering - Left & Right Cards)
+    // Helper: pre-select a service in the booking form and scroll cleanly
+    function selectServiceAndScroll(serviceId) {
+        const select = document.getElementById('serviceOfferingId');
+        if (select && serviceId) {
+            const match = Array.from(select.options).find(opt => opt.value === String(serviceId));
+            if (match) {
+                select.value = String(serviceId);
+            }
+        }
+        const bookingEl = document.getElementById('booking');
+        if (bookingEl) {
+            bookingEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    // 5. Services Carousel (Symmetrical Centering + Arrows + Dots + Clean Re-Init)
+    let carouselAbortController = null;
+
     function initServicesCarousel() {
         const stage = document.getElementById('services-stage');
         if (!stage) return;
 
+        if (carouselAbortController) {
+            carouselAbortController.abort();
+        }
+        carouselAbortController = new AbortController();
+        const { signal } = carouselAbortController;
+
         const cards = Array.from(stage.querySelectorAll('.service-card'));
         const totalCards = cards.length;
         if (totalCards === 0) return;
+
+        const prevBtn = document.getElementById('carousel-prev');
+        const nextBtn = document.getElementById('carousel-next');
+        const dotsContainer = document.getElementById('carousel-dots');
 
         let currentIndex = Math.floor(totalCards / 2);
         let isDragging = false;
@@ -205,11 +265,28 @@ document.addEventListener("DOMContentLoaded", function () {
         let dragDistance = 0;
         const CLICK_THRESHOLD = 6;
 
+        let dots = [];
+        if (dotsContainer) {
+            dotsContainer.innerHTML = '';
+            cards.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'carousel-dot';
+                dot.setAttribute('aria-label', `View service ${idx + 1}`);
+                dot.addEventListener('click', () => {
+                    currentIndex = idx;
+                    renderServices();
+                }, { signal });
+                dotsContainer.appendChild(dot);
+            });
+            dots = Array.from(dotsContainer.querySelectorAll('.carousel-dot'));
+        }
+
         function getCardSpacing() {
             const vw = window.innerWidth;
-            if (vw < 480) return 180;
-            if (vw < 900) return 220;
-            return 250;
+            if (vw < 480) return 210;
+            if (vw < 900) return 260;
+            return 300;
         }
 
         function wrapDiff(diff, total) {
@@ -221,29 +298,32 @@ document.addEventListener("DOMContentLoaded", function () {
         function renderServices() {
             const spacing = getCardSpacing();
             const vw = window.innerWidth;
+            const activeRounded = ((Math.round(currentIndex) % totalCards) + totalCards) % totalCards;
 
             cards.forEach((card, i) => {
                 const diff = wrapDiff(i - currentIndex, totalCards);
                 const absDiff = Math.abs(diff);
 
                 const translateX = diff * spacing;
-                const baseScale = vw < 600 ? 1.0 : 1.15;
-                const scale = Math.max(0.6, baseScale - (absDiff * 0.18));
+                const baseScale = vw < 600 ? 1.0 : 1.06;
+                const scale = Math.max(0.76, baseScale - (absDiff * 0.13));
                 const zIndex = Math.round(100 - (absDiff * 20));
-
-                let opacity = Math.max(0, 1 - (absDiff * 0.3));
-                let brightness = Math.max(0.4, 1 - (absDiff * 0.25));
+                const opacity = absDiff > 2.2 ? 0 : Math.max(0.28, 1 - (absDiff * 0.34));
 
                 card.style.transform = `translate3d(${translateX}px, 0, 0) scale(${scale})`;
                 card.style.zIndex = zIndex;
                 card.style.opacity = opacity;
-                card.style.filter = `brightness(${brightness})`;
+                card.style.filter = 'none';
 
                 if (absDiff < 0.4) {
                     card.classList.add('is-center');
                 } else {
                     card.classList.remove('is-center');
                 }
+            });
+
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === activeRounded);
             });
         }
 
@@ -253,11 +333,25 @@ document.addEventListener("DOMContentLoaded", function () {
             renderServices();
         }
 
+        function stepBy(delta) {
+            currentIndex = ((Math.round(currentIndex) + delta) % totalCards + totalCards) % totalCards;
+            renderServices();
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => stepBy(-1), { signal });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => stepBy(1), { signal });
+        }
+
         let lastClientX = 0;
+        let downTarget = null;
 
         function onPointerDown(e) {
             isDragging = true;
             dragDistance = 0;
+            downTarget = e.target;
             startX = e.clientX || (e.touches && e.touches[0].clientX);
             lastClientX = startX;
             stage.style.cursor = 'grabbing';
@@ -270,7 +364,7 @@ document.addEventListener("DOMContentLoaded", function () {
             dragDistance += Math.abs(deltaX);
             const spacing = getCardSpacing();
 
-            currentIndex -= deltaX / (spacing * 1.8);
+            currentIndex -= deltaX / (spacing * 1.6);
 
             startX = currentX;
             lastClientX = currentX;
@@ -283,6 +377,13 @@ document.addEventListener("DOMContentLoaded", function () {
             stage.style.cursor = 'grab';
 
             if (dragDistance < CLICK_THRESHOLD) {
+                const clickedCard = downTarget && downTarget.closest ? downTarget.closest('.service-card') : null;
+                if (clickedCard && clickedCard.classList.contains('is-center') && clickedCard.dataset.id) {
+                    selectServiceAndScroll(clickedCard.dataset.id);
+                    snapToNearestCard();
+                    return;
+                }
+
                 const stageRect = stage.getBoundingClientRect();
                 const stageCenter = stageRect.left + stageRect.width / 2;
                 currentIndex += lastClientX < stageCenter ? -1 : 1;
@@ -291,21 +392,23 @@ document.addEventListener("DOMContentLoaded", function () {
             snapToNearestCard();
         }
 
-        stage.addEventListener('mousedown', onPointerDown);
-        window.addEventListener('mousemove', onPointerMove);
-        window.addEventListener('mouseup', onPointerUp);
+        stage.addEventListener('mousedown', onPointerDown, { signal });
+        window.addEventListener('mousemove', onPointerMove, { signal });
+        window.addEventListener('mouseup', onPointerUp, { signal });
 
-        stage.addEventListener('touchstart', onPointerDown, { passive: true });
-        window.addEventListener('touchmove', onPointerMove, { passive: true });
-        window.addEventListener('touchend', onPointerUp);
+        stage.addEventListener('touchstart', onPointerDown, { passive: true, signal });
+        window.addEventListener('touchmove', onPointerMove, { passive: true, signal });
+        window.addEventListener('touchend', onPointerUp, { signal });
 
-        window.addEventListener('resize', renderServices);
+        window.addEventListener('resize', renderServices, { signal });
         renderServices();
     }
 
-    // Global View Toggle Handler
+    // Global View Toggle Handler (Carousel <-> Grid)
     const toggleServicesBtn = document.getElementById('toggle-services-btn');
     const servicesGrid = document.getElementById('services-grid');
+    const servicesCarouselWrapper = document.getElementById('services-carousel-wrapper');
+    const servicesCarouselFooter = document.getElementById('services-carousel-footer');
     const stage = document.getElementById('services-stage');
 
     if (toggleServicesBtn && servicesGrid && stage) {
@@ -314,41 +417,56 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (isGridVisible) {
                 servicesGrid.classList.add('hidden');
+                if (servicesCarouselWrapper) servicesCarouselWrapper.classList.remove('hidden');
+                if (servicesCarouselFooter) servicesCarouselFooter.classList.remove('hidden');
                 stage.classList.remove('hidden');
                 toggleServicesBtn.textContent = 'Show All';
             } else {
                 servicesGrid.classList.remove('hidden');
+                if (servicesCarouselWrapper) servicesCarouselWrapper.classList.add('hidden');
+                if (servicesCarouselFooter) servicesCarouselFooter.classList.add('hidden');
                 stage.classList.add('hidden');
                 toggleServicesBtn.textContent = 'Show Carousel';
             }
         });
     }
 
+    if (servicesGrid) {
+        servicesGrid.addEventListener('click', (e) => {
+            const card = e.target.closest('.service-card[data-id]');
+            if (card && card.dataset.id) {
+                selectServiceAndScroll(card.dataset.id);
+            }
+        });
+    }
+
     // 5b. Pull real service catalog from backend
-    // `index` (grid only) staggers the soft-landing animation via the --i CSS variable.
-    function buildServiceCardHTML(svc, index) {
+    function buildServiceCardHTML(svc) {
         const iconSvg = typeof resolveIconSvg === "function"
             ? resolveIconSvg(svc.icon)
             : "";
-        const styleAttr = typeof index === "number" ? ` style="--i:${Math.min(index, 8)}"` : "";
         return `
-            <div class="service-card" data-id="${escapeHtml(svc.id)}"${styleAttr}>
+            <div class="service-card" data-id="${escapeHtml(svc.id)}">
                 <div class="service-icon">${iconSvg}</div>
                 <h3>${escapeHtml(svc.name)}</h3>
                 <p>${escapeHtml(svc.description || "")}</p>
-                ${svc.price ? `<span class="service-price">${escapeHtml(svc.price)}</span>` : ""}
+                <div class="service-card-footer">
+                    ${svc.price ? `<span class="service-price">${escapeHtml(svc.price)}</span>` : ""}
+                    <span class="service-book-cue">Book service &rarr;</span>
+                </div>
             </div>`;
     }
 
     function renderServiceCards(services) {
-        const stage = document.getElementById('services-stage');
-        const servicesGrid = document.getElementById('services-grid');
-        if (!stage || !Array.isArray(services) || services.length === 0) return false;
+        const stageEl = document.getElementById('services-stage');
+        const gridEl = document.getElementById('services-grid');
+        if (!stageEl || !Array.isArray(services) || services.length === 0) return false;
 
-        stage.innerHTML = services.map((svc) => buildServiceCardHTML(svc)).join('');
+        const cardsHtml = services.map(buildServiceCardHTML).join('');
+        stageEl.innerHTML = cardsHtml;
 
-        if (servicesGrid) {
-            servicesGrid.innerHTML = services.map((svc, i) => buildServiceCardHTML(svc, i)).join('');
+        if (gridEl) {
+            gridEl.innerHTML = cardsHtml;
         }
 
         return true;
@@ -375,7 +493,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function bootServices() {
-        // Initialize carousel immediately so skeleton placeholders display with 3D positioning
         initServicesCarousel();
 
         if (typeof Api !== "undefined" && Api.getServices) {
@@ -389,7 +506,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     console.warn("Could not load services from backend, keeping static cards:", err.message);
                 })
                 .finally(() => {
-                    // Re-run carousel logic once real cards are inserted into DOM
                     initServicesCarousel();
                 });
         }
@@ -410,13 +526,24 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function buildReviewCardHTML(rev) {
+        const reviewerName = rev.reviewerName || 'Anonymous';
+        const subtitle = rev.reviewerCity && rev.reviewerCity.trim()
+            ? rev.reviewerCity.trim()
+            : 'Verified Client';
+        const starCount = Math.max(0, Math.min(5, Number(rev.stars) || 0));
         return `
             <div class="review-card">
                 <div class="review-header">
-                    <span class="reviewer-name">${escapeHtml(rev.reviewerName)}</span>
-                    <span class="review-stars" aria-label="${escapeHtml(rev.stars)} out of 5 stars">${starString(rev.stars)}</span>
+                    <div class="reviewer-identity">
+                        <span class="reviewer-avatar" aria-hidden="true">${escapeHtml(getInitials(reviewerName))}</span>
+                        <div>
+                            <span class="reviewer-name">${escapeHtml(reviewerName)}</span>
+                            <span class="reviewer-tag">${escapeHtml(subtitle)}</span>
+                        </div>
+                    </div>
+                    <span class="review-stars" aria-label="${starCount} out of 5 stars">${starString(starCount)}</span>
                 </div>
-                <p class="review-text">${escapeHtml(rev.text)}</p>
+                <p class="review-text">${escapeHtml(rev.text || '')}</p>
             </div>`;
     }
 
@@ -462,121 +589,80 @@ document.addEventListener("DOMContentLoaded", function () {
         renderReviews([]);
     }
 
-    // 8. Photo Gallery Center Scroll Helper
+    // 8. Gallery Lightbox (delegated — identical to Secure-Vista storefront)
     const galleryContainer = document.querySelector('.gallery-container');
-    const centerCard = document.querySelector('.center-card');
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
 
-    if (galleryContainer && centerCard) {
-        const galleryObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && window.innerWidth <= 1024) {
-                    centerCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                }
-            });
-        }, { threshold: 0.5 });
+    if (galleryContainer && lightbox && lightboxImg) {
+        let lightboxIndex = 0;
 
-        galleryObserver.observe(galleryContainer);
-    }
-
-    // 8b. Gallery auto-rotation (looks like the static row; photos shift right one place,
-    //     the last one fades out and a copy of it slides in at the front).
-    (function initGalleryAutoplay() {
-        const container = document.querySelector('.gallery-container');
-        if (!container || typeof container.animate !== 'function') return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        const CYCLE_MS = 2000;      // a new photo replaces the old one every 2 seconds
-        const SLIDE_MS = 800;       // how long the slide itself takes (must stay below CYCLE_MS)
-        const SCROLL_MAX_W = 1024;  // at/below this width the row is a swipeable strip (see CSS)
-        const USER_PAUSE_MS = 4000; // pause after the visitor touches/scrolls the gallery
-
-        let timer = null;
-        let inView = false;
-        let hovering = false;
-        let busy = false;
-        let pausedUntil = 0;
-
-        const getCards = () => Array.from(container.querySelectorAll('.gallery-card:not(.gallery-ghost)'));
-
-        function rotateRow() {
-            const cards = getCards();
-            if (cards.length < 3) return;
-            const first = cards[0];
-            const last = cards[cards.length - 1];
-            const step = cards[1].offsetLeft - first.offsetLeft;
-            if (!(step > 0)) return;
-
-            busy = true;
-            const ghost = last.cloneNode(true);
-            ghost.classList.add('gallery-ghost');
-            ghost.classList.remove('center-card');
-            ghost.setAttribute('aria-hidden', 'true');
-            ghost.style.left = first.offsetLeft + 'px';
-            ghost.style.top = first.offsetTop + 'px';
-            ghost.style.width = first.offsetWidth + 'px';
-            ghost.style.height = first.offsetHeight + 'px';
-            container.appendChild(ghost);
-
-            const opts = { duration: SLIDE_MS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' };
-            const anims = cards.slice(0, -1).map((c) =>
-                c.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${step}px)` }], opts));
-            anims.push(last.animate(
-                [{ transform: 'translateX(0)', opacity: 1 }, { transform: `translateX(${step * 0.6}px)`, opacity: 0 }], opts));
-            anims.push(ghost.animate(
-                [{ transform: `translateX(${-step * 0.6}px)`, opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], opts));
-
-            const cleanup = () => {
-                anims.forEach((a) => { try { a.cancel(); } catch (e) { /* already cancelled */ } });
-                ghost.remove();
-                busy = false;
-            };
-            Promise.all(anims.map((a) => a.finished)).then(() => {
-                container.insertBefore(last, first);   // commit the new order, then drop the temporary transforms
-                cleanup();
-            }).catch(cleanup);
+        function getGalleryImages() {
+            return Array.from(galleryContainer.querySelectorAll('.gallery-card img'));
         }
 
-        function advanceStrip() {
-            const cards = getCards();
-            if (cards.length < 2) return;
-            const mid = container.scrollLeft + container.clientWidth / 2;
-            let idx = 0;
-            let best = Infinity;
-            cards.forEach((c, i) => {
-                const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
-                if (d < best) { best = d; idx = i; }
-            });
-            const next = cards[(idx + 1) % cards.length];
-            container.scrollTo({ left: next.offsetLeft - (container.clientWidth - next.offsetWidth) / 2, behavior: 'smooth' });
+        function showLightboxAt(index) {
+            const imgs = getGalleryImages();
+            if (!imgs.length) return;
+            lightboxIndex = ((index % imgs.length) + imgs.length) % imgs.length;
+            const targetImg = imgs[lightboxIndex];
+            lightboxImg.src = targetImg.src;
+            lightboxImg.alt = targetImg.alt || 'Gallery photo';
+            if (lightboxCaption) {
+                lightboxCaption.textContent = targetImg.alt || `Photo ${lightboxIndex + 1} of ${imgs.length}`;
+            }
+            lightbox.hidden = false;
+            document.body.style.overflow = 'hidden';
         }
 
-        function tick() {
-            if (busy || Date.now() < pausedUntil) return;
-            if (window.innerWidth <= SCROLL_MAX_W) advanceStrip(); else rotateRow();
+        function closeLightbox() {
+            lightbox.hidden = true;
+            document.body.style.overflow = '';
         }
 
-        function syncAutoplay() {
-            const shouldPlay = inView && !hovering && !document.hidden;
-            if (shouldPlay && !timer) timer = setInterval(tick, CYCLE_MS);
-            else if (!shouldPlay && timer) { clearInterval(timer); timer = null; }
-        }
-
-        container.addEventListener('mouseenter', () => { hovering = true; syncAutoplay(); });
-        container.addEventListener('mouseleave', () => { hovering = false; syncAutoplay(); });
-        ['pointerdown', 'touchstart', 'wheel'].forEach((evt) => {
-            container.addEventListener(evt, () => { pausedUntil = Date.now() + USER_PAUSE_MS; }, { passive: true });
+        galleryContainer.addEventListener('click', (e) => {
+            const card = e.target.closest('.gallery-card');
+            if (!card) return;
+            const img = card.querySelector('img');
+            const imgs = getGalleryImages();
+            const idx = imgs.indexOf(img);
+            if (idx >= 0) showLightboxAt(idx);
         });
-        document.addEventListener('visibilitychange', syncAutoplay);
 
-        new IntersectionObserver((entries) => {
-            inView = entries.some((en) => en.isIntersecting);
-            syncAutoplay();
-        }, { threshold: 0.3 }).observe(container);
-    })();
+        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+        if (lightboxPrev) lightboxPrev.addEventListener('click', () => showLightboxAt(lightboxIndex - 1));
+        if (lightboxNext) lightboxNext.addEventListener('click', () => showLightboxAt(lightboxIndex + 1));
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.hidden) return;
+            if (e.key === 'Escape') closeLightbox();
+            else if (e.key === 'ArrowLeft') showLightboxAt(lightboxIndex - 1);
+            else if (e.key === 'ArrowRight') showLightboxAt(lightboxIndex + 1);
+        });
+    }
 
     // 9. Booking Form Submission
     const bookingForm = document.getElementById('booking-form');
     const bookingStatus = document.getElementById('booking-status');
+
+    function resetDatepickerVisual() {
+        const triggerText = document.getElementById('triggerText');
+        const hiddenDateInput = document.getElementById('preferredDate');
+        if (hiddenDateInput) hiddenDateInput.value = '';
+        if (triggerText) {
+            triggerText.textContent = 'Select a preferred date';
+            triggerText.classList.add('placeholder');
+        }
+        document.querySelectorAll('.cal-day.selected').forEach(el => el.classList.remove('selected'));
+    }
 
     if (bookingForm) {
         bookingForm.addEventListener("submit", function (e) {
@@ -608,31 +694,52 @@ document.addEventListener("DOMContentLoaded", function () {
                     .then(() => {
                         if (bookingStatus) {
                             bookingStatus.textContent = "Thank you! Your request has been submitted successfully.";
-                            bookingStatus.style.color = "#10b981";
+                            bookingStatus.style.color = "#15803d";
                         }
                         bookingForm.reset();
+                        resetDatepickerVisual();
                     })
                     .catch((err) => {
                         if (bookingStatus) {
                             bookingStatus.textContent = err && err.message
                                 ? err.message
                                 : "An error occurred. Please try again later.";
-                            bookingStatus.style.color = "#ef4444";
+                            bookingStatus.style.color = "#dc2626";
                         }
                     });
             } else {
                 setTimeout(() => {
                     if (bookingStatus) {
                         bookingStatus.textContent = "Thank you! Your request has been submitted.";
-                        bookingStatus.style.color = "#10b981";
+                        bookingStatus.style.color = "#15803d";
                     }
                     bookingForm.reset();
+                    resetDatepickerVisual();
                 }, 800);
             }
         });
     }
 
-    // 9b. Review Submission
+    // 9b. Review Submission & Star Hover Preview
+    const starPicker = document.getElementById('starPicker');
+    if (starPicker) {
+        const starNodes = Array.from(starPicker.querySelectorAll('span'));
+        starNodes.forEach((star, idx) => {
+            star.addEventListener('mouseenter', () => {
+                starNodes.forEach((s, i) => s.classList.toggle('hovered', i <= idx));
+            });
+            star.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setRating(idx + 1);
+                }
+            });
+        });
+        starPicker.addEventListener('mouseleave', () => {
+            starNodes.forEach(s => s.classList.remove('hovered'));
+        });
+    }
+
     const reviewSubmitBtn = document.getElementById('review-submit-btn');
     const reviewNameInput = document.getElementById('review-name-input');
     const reviewTextInput = document.getElementById('review-text-input');
@@ -648,21 +755,21 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!name) {
                 if (reviewStatus) {
                     reviewStatus.textContent = 'Please enter your name.';
-                    reviewStatus.style.color = '#ef4444';
+                    reviewStatus.style.color = '#dc2626';
                 }
                 return;
             }
             if (!currentReviewRating) {
                 if (reviewStatus) {
                     reviewStatus.textContent = 'Please select a star rating.';
-                    reviewStatus.style.color = '#ef4444';
+                    reviewStatus.style.color = '#dc2626';
                 }
                 return;
             }
             if (!text) {
                 if (reviewStatus) {
                     reviewStatus.textContent = 'Please write a short review.';
-                    reviewStatus.style.color = '#ef4444';
+                    reviewStatus.style.color = '#dc2626';
                 }
                 return;
             }
@@ -679,7 +786,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     .then(() => {
                         if (reviewStatus) {
                             reviewStatus.textContent = 'Thank you! Your review has been submitted and will appear once it is approved.';
-                            reviewStatus.style.color = '#10b981';
+                            reviewStatus.style.color = '#15803d';
                         }
                         if (reviewNameInput) reviewNameInput.value = '';
                         if (reviewTextInput) reviewTextInput.value = '';
@@ -690,14 +797,14 @@ document.addEventListener("DOMContentLoaded", function () {
                             reviewStatus.textContent = err && err.message
                                 ? err.message
                                 : 'An error occurred. Please try again later.';
-                            reviewStatus.style.color = '#ef4444';
+                            reviewStatus.style.color = '#dc2626';
                         }
                     });
             } else {
                 setTimeout(() => {
                     if (reviewStatus) {
                         reviewStatus.textContent = 'Thank you! Your review has been submitted and will appear once it is approved.';
-                        reviewStatus.style.color = '#10b981';
+                        reviewStatus.style.color = '#15803d';
                     }
                     if (reviewNameInput) reviewNameInput.value = '';
                     if (reviewTextInput) reviewTextInput.value = '';
@@ -713,10 +820,8 @@ function setRating(rating) {
     currentReviewRating = rating;
     const stars = document.querySelectorAll('#starPicker span');
     stars.forEach((star, index) => {
-        if (index < rating) {
-            star.classList.add('active');
-        } else {
-            star.classList.remove('active');
-        }
+        const isActive = index < rating;
+        star.classList.toggle('active', isActive);
+        star.setAttribute('aria-checked', String(index + 1 === rating));
     });
 }
