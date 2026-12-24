@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crème &amp; Crumb — Atelier Admin Console</title>
+  <link rel="stylesheet" href="/cake-admin/style.css?v=1" />
+</head>
+
+<body>
+  <div id="cc-toast" class="cc-toast" role="status" aria-live="polite"></div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="admin-shell" id="admin-shell">
+    <!-- ── SIDEBAR ── -->
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-brandmark" aria-hidden="true">✦</div>
+        <div class="sidebar-brandname">
+          <span id="admin-brand-name" style="display:block;font-size:17px;font-weight:700;color:#fff;letter-spacing:0">Crème &amp; Crumb</span>
+          <span>Atelier Console</span>
+        </div>
+      </div>
+
+      <nav class="admin-nav">
+        <div class="nav-section-label">Operations</div>
+
+        <a data-panel="dashboard" class="active">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          Dashboard
+        </a>
+
+        <a data-panel="orders">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          Orders
+          <span id="orders-badge" class="nav-badge" title="Pending orders awaiting fulfillment"></span>
+        </a>
+
+        <a data-panel="customers">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          Customer History
+        </a>
+
+        <a data-panel="inventory">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path
+              d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+            <path d="m3.3 7 8.7 5 8.7-5" />
+            <path d="M12 22V12" />
+          </svg>
+          Cake Inventory
+          <span id="lowstock-badge" class="nav-badge" title="Items that are low or out of stock"></span>
+        </a>
+
+        <a data-panel="menu">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <line x1="9" y1="7" x2="16" y2="7" />
+            <line x1="9" y1="11" x2="14" y2="11" />
+          </svg>
+          Menu Editor
+        </a>
+
+        <div class="nav-section-label">Storefront</div>
+
+        <a data-panel="catering">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 17h18M5 17a7 7 0 0 1 14 0" />
+            <circle cx="12" cy="7" r="1.5" />
+          </svg>
+          Catering &amp; Events
+        </a>
+
+        <a data-panel="custom-cake">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="4" y="13" width="16" height="8" rx="2" />
+            <rect x="7" y="8" width="10" height="5" rx="1.5" />
+            <path d="M12 4v4" />
+          </svg>
+          Custom Cake
+        </a>
+
+        <a data-panel="cakebox">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          Cake Box &amp; Offers
+        </a>
+
+        <a data-panel="faqs">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4" />
+            <circle cx="12" cy="17" r="0.8" fill="currentColor" stroke="none" />
+          </svg>
+          FAQs
+        </a>
+
+        <a data-panel="business">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          Business &amp; Socials
+        </a>
+
+        <a data-panel="reviews">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          Customer Reviews
+          <span id="reviews-badge" class="nav-badge" title="Customer reviews awaiting approval"></span>
+        </a>
+
+        <a id="view-storefront-link" href="/demo-cake-site" target="_blank" rel="noopener">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+          View Storefront
+        </a>
+
+        <div style="flex:1"></div>
+
+        <div class="sidebar-footer">
+          <button type="button" class="nav-link" onclick="openModal('change-password-modal')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            Change Password
+          </button>
+
+          <button type="button" id="logout-btn" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            Sign Out
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebar-toggle" type="button" aria-label="Toggle sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <span class="topbar-title" id="panel-title">Dashboard</span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="sound-pill-group">
+            <button type="button" class="sound-pill" id="order-sound-toggle" title="Toggle new-order chime sound">🔔 Alerts ON</button>
+            <button type="button" class="sound-test-btn" id="order-sound-test" title="Play sample order chime">Test</button>
+          </div>
+          <span class="mode-pill" title="Connected live to multi-tenant backend API">Live Backend Active</span>
+          <span class="topbar-date" id="admin-date"></span>
+          <div class="topbar-avatar" id="admin-avatar" title="Owner">CC</div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+
+        <!-- ══════════════════════════════
+             1. DASHBOARD OVERVIEW
+             ══════════════════════════════ -->
+        <section id="panel-dashboard" class="admin-panel active">
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-eyebrow">Total Orders</div>
+              <div class="stat-value" id="dash-total-orders">—</div>
+              <div class="stat-sub">Cake Box, Custom &amp; Catering</div>
+            </div>
+            <div class="stat-card amber">
+              <div class="stat-eyebrow">Pending Orders</div>
+              <div class="stat-value" id="dash-pending">—</div>
+              <div class="stat-sub" id="dash-pending-sub">Awaiting pickup / fulfillment</div>
+            </div>
+            <div class="stat-card sage">
+              <div class="stat-eyebrow">Total Revenue</div>
+              <div class="stat-value" id="dash-revenue">—</div>
+              <div class="stat-sub" id="dash-avg-order">Avg. — / order</div>
+            </div>
+            <div class="stat-card lavender">
+              <div class="stat-eyebrow">Inventory Stock</div>
+              <div class="stat-value" id="dash-stock">—</div>
+              <div class="stat-sub" id="dash-low-stock">— low stock alerts</div>
+            </div>
+          </div>
+
+          <div class="dash-split">
+            <div class="table-card" style="margin-bottom:0">
+              <div class="table-header">
+                <span class="table-title">Recent Orders</span>
+                <a class="table-action-link" onclick="showPanel('orders')">View all orders →</a>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Customer</th>
+                      <th>Type</th>
+                      <th>Date</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-orders-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="breakdown-card">
+              <div class="table-title">Revenue by Channel</div>
+              <p class="section-desc">Live mix across storefront Cake Box, Custom Atelier &amp; B2B</p>
+              <div class="breakdown-list" id="channel-breakdown"></div>
+            </div>
+          </div>
+
+          <div class="mini-stat-row">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Active Menu Items</div>
+              <div class="mini-stat-value" id="dash-menu-count">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Completion Rate</div>
+              <div class="mini-stat-value" id="dash-complete-rate">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Pending Reviews</div>
+              <div class="mini-stat-value" id="dash-pending-reviews">—</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════
+             2. ORDERS MANAGEMENT
+             ══════════════════════════════ -->
+        <section id="panel-orders" class="admin-panel">
+          <div class="table-card">
+            <div class="table-header">
+              <div>
+                <div class="table-title">All Customer Orders</div>
+                <div class="section-desc">Orders placed from the storefront appear here automatically</div>
+              </div>
+              <div class="table-toolbar">
+                <div class="search-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input class="search-input" id="order-search" type="text" placeholder="Search ID, name, phone, item…" />
+                </div>
+                <button type="button" class="btn btn-soft btn-sm" id="export-csv-btn">Export CSV</button>
+              </div>
+            </div>
+
+            <div style="padding:12px 22px;border-bottom:1px solid var(--line);background:var(--bg-cream)">
+              <div class="filter-pills" id="order-filters">
+                <button type="button" class="filter-pill active" data-order-filter="all">All Orders</button>
+                <button type="button" class="filter-pill" data-order-filter="pending">Pending</button>
+                <button type="button" class="filter-pill" data-order-filter="completed">Completed</button>
+                <button type="button" class="filter-pill" data-order-filter="Takeaway">Takeaway</button>
+                <button type="button" class="filter-pill" data-order-filter="Custom Cake">Custom Cakes</button>
+                <button type="button" class="filter-pill" data-order-filter="Catering / B2B">Catering / B2B</button>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Type</th>
+                    <th>Items Ordered</th>
+                    <th>Event / Pickup</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════
+             2b. CUSTOMER HISTORY
+             ══════════════════════════════ -->
+        <section id="panel-customers" class="admin-panel">
+          <div class="stat-grid" style="margin-bottom:20px">
+            <div class="stat-card">
+              <div class="stat-eyebrow">Unique Customers</div>
+              <div class="stat-value" id="cust-total-count">—</div>
+              <div class="stat-sub">Recorded from storefront orders</div>
+            </div>
+            <div class="stat-card sage">
+              <div class="stat-eyebrow">Repeat Customers</div>
+              <div class="stat-value" id="cust-repeat-count">—</div>
+              <div class="stat-sub">Ordered 2 or more times</div>
+            </div>
+            <div class="stat-card lavender">
+              <div class="stat-eyebrow">Total Orders Logged</div>
+              <div class="stat-value" id="cust-total-orders">—</div>
+              <div class="stat-sub">Takeaway, Custom &amp; Catering</div>
+            </div>
+            <div class="stat-card amber">
+              <div class="stat-eyebrow">Lifetime Spend</div>
+              <div class="stat-value money-val" id="cust-total-spend">—</div>
+              <div class="stat-sub">Combined customer total</div>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-header">
+              <div>
+                <div class="table-title">Customer History</div>
+                <div class="section-desc">Every customer's name, phone number, and the cakes they ordered</div>
+              </div>
+              <div class="table-toolbar">
+                <div class="search-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input class="search-input" id="customer-search" type="text" placeholder="Search name, phone, cake…" />
+                </div>
+                <button type="button" class="btn btn-soft btn-sm" id="export-customers-csv-btn">Export CSV</button>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer Name</th>
+                    <th>Phone Number</th>
+                    <th>Cakes Ordered</th>
+                    <th>Orders</th>
+                    <th>Total Spent</th>
+                    <th>Last Order</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════
+             3. CAKE INVENTORY & DAILY STOCK
+             ══════════════════════════════ -->
+        <section id="panel-inventory" class="admin-panel">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-heading">Cake &amp; Patisserie Inventory</h2>
+              <p class="section-desc">Adjust today's morning bake stock counts, monitor low-stock items, or toggle live
+                storefront availability</p>
+            </div>
+            <div class="table-toolbar">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input class="search-input" id="inventory-search" type="text" placeholder="Filter cakes or treats…" />
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openMenuItemModal()">+ Add New Cake /
+                Item</button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Category</th>
+                    <th>Base Price</th>
+                    <th>Daily Stock</th>
+                    <th>Stock Status</th>
+                    <th>Visible on Site</th>
+                    <th>Quick Edit</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════
+             4. MENU EDITOR
+             ══════════════════════════════ -->
+        <section id="panel-menu" class="admin-panel">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-heading">Daily Patisserie Menu Editor</h2>
+              <p class="section-desc">Add, edit, or remove menu items — updates sync straight into the storefront's 4×4
+                gallery and seasonal showcase</p>
+              <div id="seasonal-status-banner"
+                style="margin-top:8px;font-size:12.5px;font-weight:600;color:var(--accent-hover)"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <button type="button" class="btn btn-soft btn-sm" onclick="openCategoriesModal()">Manage Categories</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openMenuItemModal()">+ Add Menu Item</button>
+            </div>
+          </div>
+
+          <div class="filter-pills" id="menu-cat-filters" style="margin-bottom:20px">
+            <!-- Rendered dynamically from live categories -->
+          </div>
+
+          <div class="catalog-grid" id="menu-editor-grid"></div>
+        </section>
+
+        <!-- ══════════════════════════════
+             5. BUSINESS INFO & STOREFRONT SETTINGS
+             ══════════════════════════════ -->
+        <section id="panel-business" class="admin-panel">
+          <form id="business-form">
+            <div class="settings-card">
+              <div class="settings-head">
+                <h3 class="table-title">Seasonal Announcement Banner</h3>
+                <span class="section-desc">Shown at the very top of the storefront</span>
+              </div>
+
+              <div class="form-field">
+                <label class="checkbox-pill">
+                  <input type="checkbox" id="biz-promo-enabled" />
+                  Display seasonal announcement ribbon on storefront
+                </label>
+              </div>
+              <div class="form-field" style="margin-bottom:0">
+                <label for="biz-promo-text">Banner Message</label>
+                <input type="text" id="biz-promo-text" placeholder="Winter & Holiday Pre-Orders Now Open…" />
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-head">
+                <h3 class="table-title">Atelier Story &amp; Philosophy</h3>
+                <span class="section-desc">Shown in the storefront's Our Craft section</span>
+              </div>
+              <div class="form-field" style="margin-bottom:0">
+                <label for="biz-about">About Summary</label>
+                <textarea id="biz-about" rows="3"></textarea>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-head">
+                <h3 class="table-title">Contact, Location &amp; Hours</h3>
+                <span class="section-desc">Updates footer, FAQ contact box &amp; mobile drawer</span>
+              </div>
+
+              <div class="settings-grid">
+                <div class="form-field">
+                  <label for="biz-phone">Phone Number</label>
+                  <input type="text" id="biz-phone" />
+                </div>
+                <div class="form-field">
+                  <label for="biz-email">Email Address</label>
+                  <input type="email" id="biz-email" />
+                </div>
+                <div class="form-field">
+                  <label for="biz-instagram">Instagram Handle</label>
+                  <input type="text" id="biz-instagram" />
+                </div>
+                <div class="form-field">
+                  <label for="biz-delivery-fee">Local Chilled Courier Fee ($)</label>
+                  <div class="price-input-wrap price-input-full">
+                    <span class="price-prefix">$</span>
+                    <input type="number" id="biz-delivery-fee" min="0" step="1" />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="biz-addr1">Street Address</label>
+                  <input type="text" id="biz-addr1" />
+                </div>
+                <div class="form-field">
+                  <label for="biz-addr2">District, City &amp; ZIP</label>
+                  <input type="text" id="biz-addr2" />
+                </div>
+                <div class="form-field">
+                  <label for="biz-hours-week">Weekday Hours</label>
+                  <input type="text" id="biz-hours-week" />
+                </div>
+                <div class="form-field">
+                  <label for="biz-hours-end">Weekend Hours</label>
+                  <input type="text" id="biz-hours-end" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="biz-hours-closed">Closed / Private Prep Note</label>
+                <input type="text" id="biz-hours-closed" />
+              </div>
+
+              <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+                <button type="submit" class="btn btn-primary">Save Business Details</button>
+                <span id="biz-save-status" style="font-size:13px;color:var(--sage-deep);font-weight:600"></span>
+              </div>
+            </div>
+          </form>
+
+          <!-- Social Media Arsenal Card -->
+          <div class="settings-card">
+            <div class="settings-head">
+              <div>
+                <h3 class="table-title">Social Media Links (Footer)</h3>
+                <span class="section-desc">Toggle whichever platforms you want visible — enter a username (e.g. <code>cremeandcrumb</code>) or full URL. Each pill links directly to your live profile.</span>
+              </div>
+            </div>
+
+            <div id="socials-editor-list" class="builder-list"></div>
+
+            <div class="inline-builder-add" style="margin-top:14px">
+              <input type="text" id="custom-social-name" placeholder="Add another platform (e.g. Pinterest, YouTube)" />
+              <input type="url" id="custom-social-url" placeholder="https://..." />
+              <button type="button" class="btn btn-soft btn-sm" id="add-custom-social-btn">+ Add Platform</button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;margin-top:16px">
+              <button type="button" class="btn btn-primary" id="save-socials-btn">Save Social Links</button>
+              <span id="socials-save-status" style="font-size:13px;color:var(--sage-deep);font-weight:600"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════
+             7. CATERING & EVENTS CONTROL
+             ══════════════════════════════ -->
+        <section id="panel-catering" class="admin-panel">
+          <form id="catering-settings-form">
+            <div class="seasonal-toggle-card" style="margin-bottom:20px;padding:18px 22px">
+              <div class="seasonal-toggle-head">
+                <div>
+                  <strong style="font-size:15px">Are we offering Catering &amp; Wholesale?</strong>
+                  <p>Turn OFF to completely hide the Catering section and header link on the storefront.</p>
+                </div>
+                <label class="toggle-switch" title="Enable or disable Catering on storefront">
+                  <input type="checkbox" id="cat-set-enabled" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div id="catering-controls-wrap">
+              <div class="settings-card">
+                <div class="settings-head">
+                  <h3 class="table-title">Catering Showcase Copy</h3>
+                  <span class="section-desc">Shown on the storefront Catering &amp; Wholesale section</span>
+                </div>
+                <div class="settings-grid">
+                  <div class="form-field">
+                    <label for="cat-set-badge">Top Badge</label>
+                    <input type="text" id="cat-set-badge" placeholder="Office & B2B Partners" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cat-set-cta">Inquiry Button Text</label>
+                    <input type="text" id="cat-set-cta" placeholder="Inquire for Catering / Wholesale" />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="cat-set-title">Section Heading</label>
+                  <input type="text" id="cat-set-title" placeholder="Corporate Catering & Wholesale" />
+                </div>
+                <div class="form-field">
+                  <label for="cat-set-desc">Description</label>
+                  <textarea id="cat-set-desc" rows="2"></textarea>
+                </div>
+                <div class="settings-grid">
+                  <div class="form-field" style="margin-bottom:0">
+                    <label class="checkbox-pill">
+                      <input type="checkbox" id="cat-tasting-enabled" />
+                      Offer Seasonal Tasting Box in Weddings section
+                    </label>
+                  </div>
+                  <div class="form-field" style="margin-bottom:0">
+                    <label for="cat-tasting-price">Tasting Box Price ($)</label>
+                    <div class="price-input-wrap price-input-full">
+                      <span class="price-prefix">$</span>
+                      <input type="number" id="cat-tasting-price" min="1" step="1" value="42" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-card">
+                <div class="settings-head">
+                  <div>
+                    <h3 class="table-title">Catering Packages / Highlights</h3>
+                    <span class="section-desc">Bullet points listed inside your Catering card</span>
+                  </div>
+                  <button type="button" class="btn btn-soft btn-sm" id="add-catering-highlight-btn">+ Add Package</button>
+                </div>
+                <div id="catering-highlights-list" class="builder-list"></div>
+              </div>
+
+              <div class="settings-card">
+                <div class="settings-head">
+                  <div>
+                    <h3 class="table-title">Inquiry Form Dropdown Options</h3>
+                    <span class="section-desc">One option per line — shown in the storefront Catering Inquiry modal</span>
+                  </div>
+                </div>
+                <div class="form-field" style="margin-bottom:0">
+                  <textarea id="cat-inquiry-types" rows="4"
+                    placeholder="Office / Corporate Catering&#10;Café / Hotel Wholesale&#10;Branded Corporate Gifting&#10;Private Party / Shower"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px">
+              <button type="submit" class="btn btn-primary">Save Catering Settings</button>
+              <span id="catering-save-status" style="font-size:13px;color:var(--sage-deep);font-weight:600"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- ══════════════════════════════
+             8. CUSTOM CAKE BUILDER CONTROL
+             ══════════════════════════════ -->
+        <section id="panel-custom-cake" class="admin-panel">
+          <form id="custom-cake-settings-form">
+            <div class="seasonal-toggle-card" style="margin-bottom:20px;padding:18px 22px">
+              <div class="seasonal-toggle-head">
+                <div>
+                  <strong style="font-size:15px">Accept Custom Cake Orders?</strong>
+                  <p>Turn OFF to hide the Custom Cake Builder section and Custom Order buttons from the storefront.</p>
+                </div>
+                <label class="toggle-switch" title="Enable or disable Custom Cake Builder">
+                  <input type="checkbox" id="cc-set-enabled" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div id="custom-cake-controls-wrap">
+              <div class="settings-card">
+                <div class="settings-head">
+                  <h3 class="table-title">Builder Rules &amp; Lead Time</h3>
+                  <span class="section-desc">Controls minimum pickup/event notice and customer notes</span>
+                </div>
+                <div class="settings-grid">
+                  <div class="form-field" style="margin-bottom:0">
+                    <label for="cc-lead-days">Minimum Notice (Days Ahead)</label>
+                    <input type="number" id="cc-lead-days" min="0" max="60" step="1" value="3" />
+                  </div>
+                  <div class="form-field" style="margin-bottom:0;justify-content:center">
+                    <label class="checkbox-pill">
+                      <input type="checkbox" id="cc-allow-inscription" checked />
+                      Allow customer inscription / dietary note field
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-card">
+                <div class="settings-head">
+                  <div>
+                    <h3 class="table-title">1. Available Pastel Color Palettes</h3>
+                    <span class="section-desc">Choose which colors customers can pick, edit shades, or add new ones</span>
+                  </div>
+                  <button type="button" class="btn btn-soft btn-sm" id="add-cc-palette-btn">+ Add Color</button>
+                </div>
+                <div id="cc-palettes-list" class="builder-list"></div>
+              </div>
+
+              <div class="settings-card">
+                <div class="settings-head">
+                  <div>
+                    <h3 class="table-title">2. Available Sizes, Tiers &amp; Pricing</h3>
+                    <span class="section-desc">Set exact sizes, servings labels, tier count (1–3), and prices</span>
+                  </div>
+                  <button type="button" class="btn btn-soft btn-sm" id="add-cc-size-btn">+ Add Size</button>
+                </div>
+                <div id="cc-sizes-list" class="builder-list"></div>
+              </div>
+
+              <div class="settings-card">
+                <div class="settings-head">
+                  <div>
+                    <h3 class="table-title">3. Available Flavor Pairings</h3>
+                    <span class="section-desc">Toggle, edit, or add flavor combinations offered in the custom builder</span>
+                  </div>
+                  <button type="button" class="btn btn-soft btn-sm" id="add-cc-flavor-btn">+ Add Flavor</button>
+                </div>
+                <div id="cc-flavors-list" class="builder-list"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px">
+              <button type="submit" class="btn btn-primary">Save Custom Cake Options</button>
+              <span id="cc-save-status" style="font-size:13px;color:var(--sage-deep);font-weight:600"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- ══════════════════════════════
+             9. CAKE BOX, OFFERS & TAXES
+             ══════════════════════════════ -->
+        <section id="panel-cakebox" class="admin-panel">
+          <form id="cakebox-settings-form">
+            <div class="seasonal-toggle-card" style="margin-bottom:20px;padding:18px 22px">
+              <div class="seasonal-toggle-head">
+                <div>
+                  <strong style="font-size:15px">Are we offering Home Delivery?</strong>
+                  <p>Takeaway (with downloadable pickup receipt) is always available. Turn ON to also show a Home Delivery option urging customers to call your bakery.</p>
+                </div>
+                <label class="toggle-switch" title="Enable or disable Home Delivery option in Cake Box">
+                  <input type="checkbox" id="cb-delivery-enabled" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div id="cb-delivery-msg-wrap" class="seasonal-options-box" style="margin-top:12px;padding-top:10px">
+                <div class="form-field" style="margin-bottom:0">
+                  <label for="cb-delivery-message">Home Delivery Call-to-Order Message</label>
+                  <input type="text" id="cb-delivery-message"
+                    placeholder="For chilled local home delivery, give our bakery a quick call so we can confirm your address & courier time!" />
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-head">
+                <h3 class="table-title">Complimentary Extra in Cake Box</h3>
+                <span class="section-desc">Highlight a free perk included with every Cake Box order</span>
+              </div>
+              <div class="form-field">
+                <label class="checkbox-pill">
+                  <input type="checkbox" id="cb-comp-enabled" />
+                  Include a complimentary item / perk banner in Your Cake Box
+                </label>
+              </div>
+              <div class="form-field" style="margin-bottom:0">
+                <label for="cb-comp-text">Complimentary Item Text</label>
+                <input type="text" id="cb-comp-text" placeholder="e.g. Complimentary handwritten gift card &amp; 2 tasting macarons" />
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-head">
+                <h3 class="table-title">Discounts &amp; Promotional Offers</h3>
+                <span class="section-desc">Automatically applied inside Your Cake Box when the rule is met</span>
+              </div>
+              <div class="form-field">
+                <label class="checkbox-pill">
+                  <input type="checkbox" id="cb-disc-enabled" />
+                  Enable active Cake Box discount / offer
+                </label>
+              </div>
+              <div class="settings-grid">
+                <div class="form-field">
+                  <label for="cb-disc-type">Offer Type</label>
+                  <select id="cb-disc-type">
+                    <option value="buy_x_get_percent">Buy X+ items, get Y% off (e.g. Buy 2 get 20% off)</option>
+                    <option value="percent">Flat % off entire Cake Box</option>
+                    <option value="flat">Flat $ off orders over minimum spend</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="cb-disc-label">Offer Badge Text (shown to customer)</label>
+                  <input type="text" id="cb-disc-label" placeholder="e.g. Buy 2+ Get 20% Off" />
+                </div>
+                <div class="form-field">
+                  <label for="cb-disc-value" id="cb-disc-value-label">Discount Value (% or $)</label>
+                  <input type="number" id="cb-disc-value" min="0" step="1" value="20" />
+                </div>
+                <div class="form-field">
+                  <label for="cb-disc-min" id="cb-disc-min-label">Minimum Items / Spend</label>
+                  <input type="number" id="cb-disc-min" min="1" step="1" value="2" />
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-head">
+                <h3 class="table-title">Taxes &amp; Box Copy</h3>
+                <span class="section-desc">Live tax calculation and helper text inside Your Cake Box</span>
+              </div>
+              <div class="settings-grid">
+                <div class="form-field" style="margin-bottom:0">
+                  <label for="cb-tax-percent">Sales Tax Rate (%)</label>
+                  <input type="number" id="cb-tax-percent" min="0" max="30" step="0.01" value="0" />
+                </div>
+                <div class="form-field" style="margin-bottom:0">
+                  <label for="cb-subtitle">Cake Box Header Subtitle</label>
+                  <input type="text" id="cb-subtitle" placeholder="Chilled ribbon-wrapped delivery" />
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px">
+              <button type="submit" class="btn btn-primary">Save Cake Box Settings</button>
+              <span id="cakebox-save-status" style="font-size:13px;color:var(--sage-deep);font-weight:600"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- ══════════════════════════════
+             10. FAQ MANAGER
+             ══════════════════════════════ -->
+        <section id="panel-faqs" class="admin-panel">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-heading">FAQ &amp; Allergen Guide</h2>
+              <p class="section-desc">Add, edit, or remove frequently asked questions — updates sync straight to the storefront accordion</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="add-faq-btn">+ Add FAQ</button>
+          </div>
+
+          <div id="faqs-editor-list" class="builder-list" style="margin-bottom:18px"></div>
+
+          <div style="display:flex;align-items:center;gap:12px">
+            <button type="button" class="btn btn-primary" id="save-faqs-btn">Save All FAQs</button>
+            <span id="faqs-save-status" style="font-size:13px;color:var(--sage-deep);font-weight:600"></span>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════
+             6. CUSTOMER REVIEWS
+             ══════════════════════════════ -->
+        <section id="panel-reviews" class="admin-panel">
+          <div class="reviews-admin-grid">
+            <div class="table-card" style="margin-bottom:0">
+              <div class="table-header">
+                <span class="table-title">Customer Love Notes</span>
+                <span class="section-desc">Approve or hide storefront reviews</span>
+              </div>
+              <div id="reviews-list"></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ADD / EDIT MENU ITEM MODAL ── -->
+  <div class="modal-overlay" id="menu-item-modal" role="dialog" aria-modal="true" aria-labelledby="menu-modal-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeModal('menu-item-modal')"
+        aria-label="Close">&times;</button>
+      <div class="modal-eyebrow" id="menu-modal-eyebrow">Menu Item</div>
+      <h3 class="modal-title" id="menu-modal-title">Add Menu Item</h3>
+
+      <form id="menu-item-form">
+        <input type="hidden" id="edit-item-id" />
+
+        <div class="settings-grid">
+          <div class="form-field">
+            <label for="edit-item-name">Item Name *</label>
+            <input type="text" id="edit-item-name" placeholder="e.g. Raspberry Rose Tart" required />
+          </div>
+          <div class="form-field">
+            <div class="field-label-row">
+              <label for="edit-item-category">Category *</label>
+              <button type="button" class="inline-link-btn" id="toggle-inline-cat-btn">+ New Category</button>
+            </div>
+            <select id="edit-item-category">
+              <!-- Populated dynamically from live categories -->
+            </select>
+            <div id="inline-new-cat-row" class="inline-new-cat-row" hidden>
+              <input type="text" id="inline-new-cat-input" placeholder="e.g. Cheesecakes" />
+              <button type="button" class="btn btn-primary btn-sm" id="inline-new-cat-save">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="form-field">
+            <label for="edit-item-price">Starting Price ($) *</label>
+            <div class="price-input-wrap price-input-full">
+              <span class="price-prefix">$</span>
+              <input type="number" id="edit-item-price" min="1" step="1" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <div class="field-label-row">
+              <label for="edit-item-stock">Daily Stock Count</label>
+              <label class="checkbox-pill stock-nd-check">
+                <input type="checkbox" id="edit-item-stock-not-decided" />
+                Not Decided
+              </label>
+            </div>
+            <input type="number" id="edit-item-stock" min="0" step="1" value="8" placeholder="e.g. 8" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="edit-item-desc">Description *</label>
+          <textarea id="edit-item-desc" rows="2" placeholder="Describe sponge, fillings, and botanical garnishes…"
+            required></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="edit-item-sizes">Sizes &amp; Prices (one per line: <code>Label | Price</code>)</label>
+          <textarea id="edit-item-sizes" rows="3"
+            placeholder='Single Slice | 10&#10;Duo Box (2 Slices) | 19&#10;6" Whole Cake | 68'></textarea>
+        </div>
+
+        <div class="form-field">
+          <label>Dietary Badges &amp; Showcase</label>
+          <div class="checkbox-row">
+            <label class="checkbox-pill"><input type="checkbox" id="tag-gf" value="GF" /> Gluten-Free (GF)</label>
+            <label class="checkbox-pill"><input type="checkbox" id="tag-nf" value="NF" /> Nut-Free (NF)</label>
+            <label class="checkbox-pill"><input type="checkbox" id="tag-v" value="V" /> Vegan (V)</label>
+            <label class="checkbox-pill"><input type="checkbox" id="edit-item-featured" /> Feature in 4×4 All
+              Menu</label>
+          </div>
+        </div>
+
+        <!-- Seasonal Cake Toggle & Type Selector -->
+        <div class="seasonal-toggle-card">
+          <div class="seasonal-toggle-head">
+            <div>
+              <strong>Seasonal Signature Cake</strong>
+              <p>Turn on to feature this cake in the storefront's Seasonal Cakes showcase. If none are active, that
+                section stays hidden.</p>
+            </div>
+            <label class="toggle-switch" title="Mark as seasonal signature cake">
+              <input type="checkbox" id="edit-item-seasonal" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div id="seasonal-options-box" class="seasonal-options-box" hidden>
+            <div class="settings-grid" style="margin-top:12px">
+              <div class="form-field" style="margin-bottom:0">
+                <label for="edit-item-seasonal-type">Seasonal Cake Type *</label>
+                <select id="edit-item-seasonal-type">
+                  <option value="floral">Floral &amp; Fruit</option>
+                  <option value="nutty">Nutty &amp; Rich</option>
+                  <option value="celebration">Celebration</option>
+                </select>
+              </div>
+              <div class="form-field" style="margin-bottom:0">
+                <label for="edit-item-servings">Servings Label</label>
+                <input type="text" id="edit-item-servings" placeholder="e.g. Serves 8–10" />
+              </div>
+            </div>
+            <div class="form-field" style="margin-top:10px;margin-bottom:0">
+              <label for="edit-item-badge">Highlight Tag (Optional)</label>
+              <input type="text" id="edit-item-badge" placeholder="e.g. Bestseller, Chef's Pick, Seasonal" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Photo</label>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+            <img id="edit-image-preview"
+              src="https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856920/zdrfijovko67qb6a0lks.jpg"
+              alt="Selected photo preview"
+              style="width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid var(--line)" />
+            <label class="btn btn-soft btn-sm" style="cursor:pointer">
+              Upload Photo
+              <input type="file" id="cloudinary-file-input" accept="image/*" style="display:none" />
+            </label>
+            <span id="cloudinary-upload-status" style="font-size:12px;color:var(--ink-600)"></span>
+          </div>
+          <input type="hidden" id="edit-item-image"
+            value="https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856920/zdrfijovko67qb6a0lks.jpg" />
+          <div class="image-picker-grid" id="image-picker-grid"></div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('menu-item-modal')">Cancel</button>
+          <button type="submit" id="menu-save-btn" class="btn btn-primary btn-sm">Save Menu Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── MANAGE CATEGORIES MODAL ── -->
+  <div class="modal-overlay" id="categories-modal" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title">
+    <div class="modal-box" style="max-width:480px">
+      <button type="button" class="modal-close" onclick="closeModal('categories-modal')"
+        aria-label="Close">&times;</button>
+      <div class="modal-eyebrow">Menu Structure</div>
+      <h3 class="modal-title" id="cat-modal-title">Manage Categories</h3>
+      <p class="section-desc" style="margin:-8px 0 16px">Add or remove menu tabs — changes appear immediately on your storefront.</p>
+
+      <form id="add-category-form" class="add-category-row">
+        <input type="text" id="new-category-name" placeholder="New category name (e.g. Cheesecakes)" required />
+        <button type="submit" id="add-category-btn" class="btn btn-primary btn-sm">Add Category</button>
+      </form>
+
+      <div id="categories-manage-list" class="categories-manage-list"></div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('categories-modal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CHANGE PASSWORD MODAL ── -->
+  <div class="modal-overlay" id="change-password-modal" role="dialog" aria-modal="true" aria-labelledby="cp-title">
+    <div class="modal-box" style="max-width:420px">
+      <button type="button" class="modal-close" onclick="closeModal('change-password-modal')"
+        aria-label="Close">&times;</button>
+      <div class="modal-eyebrow">Security</div>
+      <h3 class="modal-title" id="cp-title">Change Owner Password</h3>
+
+      <form id="change-password-form">
+        <div class="form-field">
+          <label for="cp-current">Current Password</label>
+          <input type="password" id="cp-current" required />
+        </div>
+        <div class="form-field">
+          <label for="cp-new">New Password (min 6 chars)</label>
+          <input type="password" id="cp-new" minlength="6" required />
+        </div>
+        <div class="form-field">
+          <label for="cp-confirm">Confirm New Password</label>
+          <input type="password" id="cp-confirm" minlength="6" required />
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost btn-sm"
+            onclick="closeModal('change-password-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/cake-admin/js/admin-cloudinary.js?v=1"></script>
+  <script src="/cake-admin/js/admin-api.js?v=1"></script>
+  <script src="/cake-admin/js/admin-ui.js?v=1"></script>
+</body>
+
+</html>

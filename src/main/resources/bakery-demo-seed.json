@@ -1,0 +1,387 @@
+{
+  "categories": [
+    { "id": 1, "slug": "slices", "label": "Cake Slices & Petit Gâteaux", "sortOrder": 1 },
+    { "id": 2, "slug": "pastries", "label": "Morning Pastries", "sortOrder": 2 },
+    { "id": 3, "slug": "cupcakes", "label": "Cupcakes & Macarons", "sortOrder": 3 },
+    { "id": 4, "slug": "seasonal", "label": "Winter & Holiday", "sortOrder": 4 },
+    { "id": 5, "slug": "drinks", "label": "Coffee & Botanical Teas", "sortOrder": 5 }
+  ],
+  "settings": {
+    "catering": {
+      "enabled": true,
+      "badge": "Office & B2B Partners",
+      "title": "Corporate Catering & Wholesale",
+      "desc": "Curated pastry platters for studio breakfasts, custom logo cupcakes for product launches, and daily morning wholesale deliveries for boutique cafés & hotels.",
+      "ctaLabel": "Inquire for Catering / Wholesale",
+      "tastingBoxEnabled": true,
+      "tastingBoxPrice": 42,
+      "highlights": [
+        { "title": "Office Breakfast Platters", "detail": "Starting at 12 guests ($135+) with chilled setup" },
+        { "title": "Branded Corporate Gifting", "detail": "Custom ribbon colors, edible logos & nationwide drops" },
+        { "title": "Café & Hotel Wholesale", "detail": "Fresh daily viennoiserie & signature cake slices" }
+      ],
+      "inquiryTypes": [
+        "Office / Corporate Catering",
+        "Café / Hotel Wholesale",
+        "Branded Corporate Gifting",
+        "Private Party / Shower"
+      ]
+    },
+    "customCake": {
+      "enabled": true,
+      "leadTimeDays": 3,
+      "allowInscription": true,
+      "palettes": [
+        { "shortLabel": "Blush", "name": "Blush Rose", "hex": "#f4d8dc", "enabled": true },
+        { "shortLabel": "Sage", "name": "Pistachio Sage", "hex": "#dce7dc", "enabled": true },
+        { "shortLabel": "Butter", "name": "Lemon Butter", "hex": "#fbf0cc", "enabled": true },
+        { "shortLabel": "Lilac", "name": "Lavender Mist", "hex": "#e8e0f2", "enabled": true },
+        { "shortLabel": "Ivory", "name": "Ivory Pearl", "hex": "#f7efe8", "enabled": true }
+      ],
+      "sizes": [
+        { "name": "6\" Classic", "serves": "8–10 guests", "tiers": 1, "price": 78, "enabled": true },
+        { "name": "8\" Gathering", "serves": "16–20 guests", "tiers": 2, "price": 118, "enabled": true },
+        { "name": "Two-Tier", "serves": "35–45 guests", "tiers": 3, "price": 235, "enabled": true }
+      ],
+      "flavors": [
+        { "label": "Strawberry Rose Champagne", "value": "Strawberry Rose Champagne · Vanilla Bean Buttercream", "enabled": true },
+        { "label": "Sicilian Pistachio & Raspberry", "value": "Sicilian Pistachio · Tart Raspberry Compote", "enabled": true },
+        { "label": "Honey Lemon Elderflower", "value": "Honey Lemon Curd · Elderflower Cream", "enabled": true },
+        { "label": "Earl Grey & Lavender Berry", "value": "Earl Grey Chiffon · Lavender Blackberry", "enabled": true },
+        { "label": "White Chocolate Praline", "value": "Toasted Hazelnut · Ivory White Chocolate", "enabled": true }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "Do you offer Gluten-Free, Vegan, or Nut-Free cakes?",
+        "answer": "Yes! Several signature cakes (including Honey Lemon Elderflower, Strawberry Rose Champagne, and Earl Grey Lavender) can be prepared gluten-free, nut-free, or 100% plant-based using organic oat cream and house-made fruit compotes. While we use dedicated prep zones for allergen orders, please note our kitchen does process wheat, dairy, eggs, and tree nuts."
+      },
+      {
+        "question": "How much advance notice is needed for custom or same-day cakes?",
+        "answer": "We bake a curated selection of 6\" signature cakes every morning for walk-in and same-day local pickup until sold out. For custom pastel palettes, inscriptions, or 8\" sizes, we recommend 48–72 hours' notice. Multi-tier wedding and bespoke event cakes should ideally be reserved 3–6 weeks in advance."
+      },
+      {
+        "question": "Do you offer local delivery and pickup?",
+        "answer": "We offer complimentary local studio pickup daily, as well as chilled local courier delivery across the metro area. Call our pastry desk to confirm your delivery window."
+      },
+      {
+        "question": "How should I store and serve my buttercream cake?",
+        "answer": "Keep your cake refrigerated in its ribbon box until 45–60 minutes before slicing. Swiss meringue buttercream tastes silkier and lighter at cool room temperature, and fresh botanicals stay crisp and vibrant."
+      },
+      {
+        "question": "How do corporate catering and wholesale partnerships work?",
+        "answer": "We partner with creative studios, offices, hotels, and specialty coffee shops for recurring morning pastry drops and event platters. Use the Catering & Wholesale inquiry button above and our coordinator will reply within one business day."
+      }
+    ],
+    "socials": [
+      { "id": "instagram", "name": "Instagram", "handle": "", "enabled": true, "builtIn": true },
+      { "id": "facebook", "name": "Facebook", "handle": "", "enabled": false, "builtIn": true },
+      { "id": "tiktok", "name": "TikTok", "handle": "", "enabled": false, "builtIn": true },
+      { "id": "snapchat", "name": "Snapchat", "handle": "", "enabled": false, "builtIn": true },
+      { "id": "x", "name": "X (Twitter)", "handle": "", "enabled": false, "builtIn": true }
+    ],
+    "cakeBox": {
+      "homeDeliveryEnabled": true,
+      "homeDeliveryMessage": "For chilled local home delivery, give our bakery a quick call so we can confirm your address & courier time!",
+      "complimentaryEnabled": false,
+      "complimentaryText": "Complimentary handwritten gift card & 2 tasting macarons",
+      "discountEnabled": false,
+      "discountType": "buy_x_get_percent",
+      "discountLabel": "Buy 2+ Get 20% Off",
+      "discountValue": 20,
+      "minItems": 2,
+      "taxPercent": 0,
+      "subtitle": "Takeaway pickup & chilled delivery"
+    }
+  },
+  "menu": [
+    {
+      "id": 1, "code": "slice-strawberry", "category": "slices", "categoryLabel": "Cake Slices & Petit Gâteaux",
+      "name": "Strawberry Rose Champagne",
+      "desc": "Three-layer vanilla chiffon, wild strawberry compote, and whipped mascarpone buttercream.",
+      "price": 10, "wholePrice": 68, "tags": ["GF", "NF"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856920/zdrfijovko67qb6a0lks.jpg",
+      "stock": 4, "available": true, "featuredIn4x4": true,
+      "seasonalCake": true, "seasonalType": "floral", "servings": "Serves 8–10", "badgeText": "Bestseller",
+      "sizes": [
+        { "label": "Single Slice", "price": 10 },
+        { "label": "Duo Box (2 Slices)", "price": 19 },
+        { "label": "6\" Whole Cake", "price": 68 }
+      ]
+    },
+    {
+      "id": 2, "code": "slice-pistachio", "category": "slices", "categoryLabel": "Cake Slices & Petit Gâteaux",
+      "name": "Sicilian Pistachio & Raspberry",
+      "desc": "Roasted Bronte pistachio crumb, tart ruby raspberry jam, and crushed pistachio crown.",
+      "price": 11, "wholePrice": 74, "tags": ["GF"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856919/fg8fwhxdm6iyiqyb9taw.jpg",
+      "stock": 6, "available": true, "featuredIn4x4": true,
+      "seasonalCake": true, "seasonalType": "nutty", "servings": "Serves 8–10", "badgeText": "Chef's Pick",
+      "sizes": [
+        { "label": "Single Slice", "price": 11 },
+        { "label": "Duo Box (2 Slices)", "price": 21 },
+        { "label": "6\" Whole Cake", "price": 74 }
+      ]
+    },
+    {
+      "id": 3, "code": "slice-lemon", "category": "slices", "categoryLabel": "Cake Slices & Petit Gâteaux",
+      "name": "Honey Lemon Elderflower",
+      "desc": "Bright Amalfi lemon curd layered with elderflower sponge and wildflower honey cream.",
+      "price": 9, "wholePrice": 64, "tags": ["GF", "NF", "V"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856918/fsvluxdb3xl2td0tf5uu.jpg",
+      "stock": 8, "available": true, "featuredIn4x4": true,
+      "seasonalCake": true, "seasonalType": "floral", "servings": "Serves 8–10", "badgeText": "Bright & Zesty",
+      "sizes": [
+        { "label": "Single Slice", "price": 9 },
+        { "label": "Duo Box (2 Slices)", "price": 17 },
+        { "label": "6\" Whole Cake", "price": 64 }
+      ]
+    },
+    {
+      "id": 4, "code": "slice-lavender", "category": "slices", "categoryLabel": "Cake Slices & Petit Gâteaux",
+      "name": "Earl Grey & Lavender Berry",
+      "desc": "Steeped bergamot sponge, crushed blackberry preserves, and lilac vanilla bean frosting.",
+      "price": 10, "wholePrice": 70, "tags": ["NF", "V"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856917/zstxglih2wdxrg4qdbzz.jpg",
+      "stock": 3, "available": true, "featuredIn4x4": true,
+      "seasonalCake": true, "seasonalType": "floral", "servings": "Serves 8–10", "badgeText": "Seasonal",
+      "sizes": [
+        { "label": "Single Slice", "price": 10 },
+        { "label": "Duo Box (2 Slices)", "price": 19 },
+        { "label": "6\" Whole Cake", "price": 70 }
+      ]
+    },
+    {
+      "id": 5, "code": "slice-chocolate", "category": "slices", "categoryLabel": "Cake Slices & Petit Gâteaux",
+      "name": "White Chocolate Praline",
+      "desc": "Individual glazed ivory ganache dome over crunchy hazelnut feuilletine and almond sponge.",
+      "price": 12, "wholePrice": 76, "tags": ["GF"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856917/gaikto0vdjlsfgh8taeg.jpg",
+      "stock": 7, "available": true, "featuredIn4x4": true,
+      "seasonalCake": true, "seasonalType": "nutty", "servings": "Serves 10–12", "badgeText": "Indulgent",
+      "sizes": [
+        { "label": "Petit Gâteau", "price": 12 },
+        { "label": "Duo Box (2)", "price": 23 },
+        { "label": "6\" Whole Cake", "price": 76 }
+      ]
+    },
+    {
+      "id": 6, "code": "slice-millefeuille", "category": "slices", "categoryLabel": "Cake Slices & Petit Gâteaux",
+      "name": "Vanilla Bean Mille-Feuille",
+      "desc": "Caramelized inverted puff pastry layered to order with silky Tahitian vanilla diplomat cream.",
+      "price": 11, "wholePrice": 40, "tags": ["NF"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856929/wl9mbfenhxjqqcytgm9p.jpg",
+      "stock": 9, "available": true, "featuredIn4x4": true,
+      "seasonalCake": false,
+      "sizes": [
+        { "label": "Individual Pastry", "price": 11 },
+        { "label": "Box of 2", "price": 21 },
+        { "label": "Box of 4", "price": 40 }
+      ]
+    },
+    {
+      "id": 7, "code": "slice-blush-tier", "category": "slices", "categoryLabel": "Cake Slices & Petit Gâteaux",
+      "name": "Rose Macaron Celebration",
+      "desc": "Signature blush vanilla buttercream tier crowned with garden roses, macarons, and gold leaf.",
+      "price": 14, "wholePrice": 82, "tags": ["GF"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856922/roer7l6fbdl18df8uylo.jpg",
+      "stock": 2, "available": true, "featuredIn4x4": true,
+      "seasonalCake": false,
+      "sizes": [
+        { "label": "Celebration Slice", "price": 14 },
+        { "label": "6\" Petite Cake", "price": 82 },
+        { "label": "Two-Tier Showpiece", "price": 235 }
+      ]
+    },
+    {
+      "id": 8, "code": "slice-botanical", "category": "slices", "categoryLabel": "Cake Slices & Petit Gâteaux",
+      "name": "Pressed Flower Botanical",
+      "desc": "Palette-knife ivory & blush sponge adorned with hand-pressed organic edible blooms.",
+      "price": 13, "wholePrice": 220, "tags": ["GF", "NF", "V"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856921/imesy7vxphwq2j6zgrlh.jpg",
+      "stock": 2, "available": true, "featuredIn4x4": true,
+      "seasonalCake": true, "seasonalType": "celebration", "servings": "Serves 35–45", "badgeText": "Three-Tier",
+      "sizes": [
+        { "label": "Tasting Slice", "price": 13 },
+        { "label": "6\" Celebration Cake", "price": 86 },
+        { "label": "Three-Tier Centerpiece", "price": 390 }
+      ]
+    },
+    {
+      "id": 9, "code": "pastry-rose-croissant", "category": "pastries", "categoryLabel": "Morning Pastries",
+      "name": "Pistachio Rose Croissant",
+      "desc": "Flaky cultured-butter croissant filled with pistachio frangipane and dried Damascus rose petals.",
+      "price": 7, "tags": [],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856923/hviatsnwapxx2z8i8max.jpg",
+      "stock": 18, "available": true, "featuredIn4x4": true,
+      "seasonalCake": false,
+      "sizes": [
+        { "label": "Single Croissant", "price": 7 },
+        { "label": "Box of 4", "price": 26 },
+        { "label": "Morning Box of 6", "price": 38 }
+      ]
+    },
+    {
+      "id": 10, "code": "pastry-cardamom", "category": "pastries", "categoryLabel": "Morning Pastries",
+      "name": "Cardamom & Berry Platter",
+      "desc": "Warm honey cardamom morning bun, flaky berry mascarpone danish, and caramelized kouign-amann.",
+      "price": 18, "tags": ["NF"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856930/th8mcfs3qxs6iph4dtsf.jpg",
+      "stock": 10, "available": true, "featuredIn4x4": true,
+      "seasonalCake": false,
+      "sizes": [
+        { "label": "Trio Plate (3 pcs)", "price": 18 },
+        { "label": "Sharing Box (6 pcs)", "price": 35 },
+        { "label": "Office Platter (12 pcs)", "price": 66 }
+      ]
+    },
+    {
+      "id": 11, "code": "pastry-platter", "category": "pastries", "categoryLabel": "Morning Pastries",
+      "name": "Atelier Morning Pipe Box",
+      "desc": "Fresh-piped morning brioche & seasonal tartlets boxed in blush satin ribbon straight from the counter.",
+      "price": 36, "tags": ["NF"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856916/ntyi9gr9tdrxcqtzgavc.jpg",
+      "stock": 5, "available": true, "featuredIn4x4": true,
+      "seasonalCake": false,
+      "sizes": [
+        { "label": "Box of 6", "price": 36 },
+        { "label": "Box of 12", "price": 68 }
+      ]
+    },
+    {
+      "id": 12, "code": "cup-quartet", "category": "cupcakes", "categoryLabel": "Cupcakes & Macarons",
+      "name": "Pastel Cupcake Quartet",
+      "desc": "Four tall-piped cupcakes: Strawberry Rose, Lemon Elderflower, Pistachio, and Lilac Vanilla Bean.",
+      "price": 22, "tags": ["GF"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856924/pyeetptuw2mrj31ksrf3.jpg",
+      "stock": 12, "available": true, "featuredIn4x4": true,
+      "seasonalCake": false,
+      "sizes": [
+        { "label": "Quartet (4 Cupcakes)", "price": 22 },
+        { "label": "Half Dozen (6)", "price": 32 },
+        { "label": "Celebration Dozen (12)", "price": 60 }
+      ]
+    },
+    {
+      "id": 13, "code": "cup-macaron-6", "category": "cupcakes", "categoryLabel": "Cupcakes & Macarons",
+      "name": "Pastel Macaron Ribbon Box",
+      "desc": "Delicate almond meringue shells filled with rose lychee, pistachio, lavender, and salted honey.",
+      "price": 21, "tags": ["GF"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856927/gflufubofdwd62b6ppeo.jpg",
+      "stock": 15, "available": true, "featuredIn4x4": true,
+      "seasonalCake": false,
+      "sizes": [
+        { "label": "Box of 6", "price": 21 },
+        { "label": "Ribbon Box of 12", "price": 39 },
+        { "label": "Grand Gift Box of 24", "price": 74 }
+      ]
+    },
+    {
+      "id": 14, "code": "seas-yule-log", "category": "seasonal", "categoryLabel": "Winter & Holiday",
+      "name": "Ivory Velvet Winter Yule Log",
+      "desc": "Snowy white-chocolate chestnut mousse rolled in vanilla chiffon with sugared cranberries & rosemary.",
+      "price": 68, "tags": ["NF"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856925/jfzgatb9tu9wmgygf9ti.jpg",
+      "stock": 3, "available": true, "featuredIn4x4": true,
+      "seasonalCake": false,
+      "sizes": [
+        { "label": "Petite Log (6–8 guests)", "price": 68 },
+        { "label": "Grand Table Log (12–16)", "price": 96 }
+      ]
+    },
+    {
+      "id": 15, "code": "drink-rose-latte", "category": "drinks", "categoryLabel": "Coffee & Botanical Teas",
+      "name": "Rose Cardamom Oat Latte",
+      "desc": "Double-shot single-origin espresso with house-steeped damask rose syrup and creamy oat milk.",
+      "price": 7, "tags": ["GF", "V", "NF"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856926/zy9pavgcvcslcwrx3ape.jpg",
+      "stock": 30, "available": true, "featuredIn4x4": true,
+      "seasonalCake": false,
+      "sizes": [
+        { "label": "12 oz Hot / Iced", "price": 7 },
+        { "label": "16 oz Large", "price": 8 },
+        { "label": "Carafe (Serves 4)", "price": 24 }
+      ]
+    },
+    {
+      "id": 16, "code": "drink-matcha", "category": "drinks", "categoryLabel": "Coffee & Botanical Teas",
+      "name": "Ceremonial Uji Matcha Cloud",
+      "desc": "Stone-milled first-harvest matcha whisked over milk with whipped Madagascar vanilla cold foam.",
+      "price": 7, "tags": ["GF", "NF"],
+      "image": "https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856928/hvzdv5a5egxeryl5on20.jpg",
+      "stock": 28, "available": true, "featuredIn4x4": true,
+      "seasonalCake": false,
+      "sizes": [
+        { "label": "12 oz Iced Cloud", "price": 7 },
+        { "label": "16 oz Large", "price": 8 },
+        { "label": "Oat Milk Plant-Based", "price": 8 }
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": 1004, "orderCode": "CC-1004", "type": "Takeaway",
+      "customerName": "Elena Morales", "phone": "(212) 555-0148", "email": "",
+      "eventDate": "2026-12-27", "submittedAt": "2026-12-24T11:20:00Z",
+      "status": "pending", "total": 143,
+      "items": [
+        { "name": "Strawberry Rose Champagne", "sizeLabel": "8\" Gathering (16–20)", "qty": 1, "price": 104 },
+        { "name": "Pastel Macaron Ribbon Box", "sizeLabel": "Ribbon Box of 12", "qty": 1, "price": 39 }
+      ],
+      "notes": "Please include blush satin ribbon & write 'Happy Bridal Shower!' on card."
+    },
+    {
+      "id": 1003, "orderCode": "CC-1003", "type": "Custom Cake",
+      "customerName": "Clara Bennett", "phone": "(917) 555-0182", "email": "clara.bennett@example.com",
+      "eventDate": "2026-12-29", "submittedAt": "2026-12-23T16:45:00Z",
+      "status": "pending", "total": 235,
+      "items": [
+        { "name": "Two-Tier · Pistachio Sage Custom Cake", "sizeLabel": "Sicilian Pistachio & Raspberry", "qty": 1, "price": 235 }
+      ],
+      "notes": "Gluten-Free sponge · Extra pressed white chamomile blooms."
+    },
+    {
+      "id": 1002, "orderCode": "CC-1002", "type": "Catering / B2B",
+      "customerName": "Studio Solis Events", "phone": "(646) 555-0199", "email": "events@studiosolis.co",
+      "eventDate": "2026-12-30", "submittedAt": "2026-12-22T09:15:00Z",
+      "status": "pending", "total": 420,
+      "items": [
+        { "name": "Corporate Catering · 45 guests", "sizeLabel": "Morning Pastry & Slice Assortment", "qty": 1, "price": 420 }
+      ],
+      "notes": "9:00 AM chilled delivery — include 8 vegan pastries."
+    },
+    {
+      "id": 1001, "orderCode": "CC-1001", "type": "Takeaway",
+      "customerName": "Hannah & Leo", "phone": "(212) 555-0121", "email": "",
+      "eventDate": "2026-12-21", "submittedAt": "2026-12-19T14:10:00Z",
+      "status": "completed", "total": 96,
+      "items": [
+        { "name": "Sicilian Pistachio & Raspberry", "sizeLabel": "6\" Classic (8–10)", "qty": 1, "price": 74 },
+        { "name": "Pastel Cupcake Quartet", "sizeLabel": "Quartet (4 Cupcakes)", "qty": 1, "price": 22 }
+      ],
+      "notes": "Studio pickup completed at 11:30 AM."
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1, "reviewerName": "Elena M.", "reviewerCity": "Bridal Shower · 8\" Gathering",
+      "stars": 5, "approved": true,
+      "text": "The Strawberry Rose Champagne cake looked straight out of a magazine, and somehow tasted even dreamier. Not overly sweet—our guests asked for seconds."
+    },
+    {
+      "id": 2, "reviewerName": "Hannah & Leo", "reviewerCity": "Anniversary Brunch",
+      "stars": 5, "approved": true,
+      "text": "That Sicilian Pistachio & Raspberry cake is pure magic. The pale sage buttercream matched our garden brunch effortlessly and arrived chilled in a ribbon box."
+    },
+    {
+      "id": 3, "reviewerName": "Sophia R.", "reviewerCity": "Garden Wedding · Three-Tier",
+      "stars": 5, "approved": true,
+      "text": "Ordered the three-tier Botanical cake for our micro-wedding. Every pressed flower was placed with such care—it became the centerpiece of our photos."
+    },
+    {
+      "id": 4, "reviewerName": "Maya Chen", "reviewerCity": "Birthday Pickup · Lemon Elderflower",
+      "stars": 5, "approved": false,
+      "text": "Ordered the Gluten-Free Honey Lemon Elderflower cake and nobody could believe it was GF. The matcha cloud latte at pickup was incredible too!"
+    }
+  ]
+}

@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title th:text="${client.businessName} + ' — Artisanal Cake Shop &amp; Patisserie'">Crème &amp; Crumb — Artisanal Cake Shop &amp; Patisserie</title>
+  <meta name="description"
+    content="Crème &amp; Crumb is an artisanal pastel cake shop and patisserie crafting daily pastries, signature celebration cakes, bespoke wedding tiers, corporate catering, and nationwide gift boxes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" th:href="@{/cake-demo/styles.css?v=1}" />
+</head>
+
+<body>
+
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Pastel Background Orbs -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-orb orb-rose" data-parallax="0.12"></div>
+    <div class="ambient-orb orb-sage" data-parallax="-0.09"></div>
+    <div class="ambient-orb orb-lavender" data-parallax="0.08"></div>
+  </div>
+
+  <!-- Seasonal Holiday Pre-Order Announcement Bar -->
+  <div class="promo-bar" id="promoBar" role="region" aria-label="Seasonal Pre-Orders">
+    <div class="container promo-inner">
+      <p class="promo-text">
+        <span class="promo-spark" aria-hidden="true">✦</span>
+        <span id="storePromoText"><strong>Winter &amp; Holiday Pre-Orders Now Open</strong> — Same-day local courier
+          &amp; nationwide chilled shipping.</span>
+        <a href="#full-menu" class="promo-link" data-jump-menu="seasonal">Shop Seasonal Menu →</a>
+      </p>
+      <button type="button" class="promo-close" id="closePromoBtn" aria-label="Dismiss announcement">&times;</button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" th:aria-label="${client.businessName} + ' Home'">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-text">
+          <span class="brand-name" th:text="${client.businessName}">Crème &amp; Crumb</span>
+          <span class="brand-sub">Atelier Patisserie</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#collection" class="nav-link" data-cakes-nav="true">Cakes</a>
+        <a href="#full-menu" class="nav-link">Menu</a>
+        <a href="#atelier" class="nav-link">Our Craft</a>
+        <a href="#catering-gifting" class="nav-link" data-catering-nav="true">Catering</a>
+        <a href="#customizer" class="nav-link" data-custom-nav="true">Custom Order</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="openCartBtn" type="button" aria-label="Open Cake Box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-label">Box</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <a href="#customizer" class="btn btn-primary btn-sm hide-mobile" data-custom-nav="true">Order Custom</a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Out Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <span class="brand-name" th:text="${client.businessName}">Crème &amp; Crumb</span>
+      <button class="icon-close" id="closeMobileMenu" type="button" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="mobile-nav">
+      <a href="#collection" class="mobile-link" data-cakes-nav="true">Signature Cakes</a>
+      <a href="#full-menu" class="mobile-link">Daily Patisserie Menu</a>
+      <a href="#atelier" class="mobile-link">Our Craft &amp; Story</a>
+      <a href="#bespoke" class="mobile-link">Weddings &amp; Bespoke</a>
+      <a href="#catering-gifting" class="mobile-link" data-catering-nav="true">Catering &amp; Wholesale</a>
+      <a href="#customizer" class="mobile-link" data-custom-nav="true">Build Your Cake</a>
+      <a href="#faq" class="mobile-link">FAQ &amp; Allergens</a>
+      <a href="#visit" class="mobile-link">Visit &amp; Hours</a>
+    </nav>
+    <div class="mobile-drawer-foot">
+      <p class="mobile-hours">Open Tue–Sun · 8:30 AM – 6:30 PM · <span th:text="${client.phone}">(212) 555-0194</span></p>
+      <a href="#customizer" class="btn btn-primary btn-full mobile-link" data-custom-nav="true">Reserve a Custom Cake</a>
+    </div>
+  </aside>
+
+  <main id="mainContent">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow reveal" data-reveal="up">
+            <span class="eyebrow-dot"></span>
+            <span th:text="${client.tagline}">Handcrafted Daily · Small-Batch Pastel Patisserie</span>
+          </div>
+
+          <h1 class="hero-title reveal" data-reveal="up" style="--delay: 80ms">
+            Cakes Baked Like <em>Soft Poetry</em>
+          </h1>
+
+          <p class="hero-lead reveal" data-reveal="up" style="--delay: 160ms">
+            Airy sponge layers, silky Swiss meringue buttercream tinted naturally with berries and blossoms, and
+            seasonal fruit compotes—baked fresh every morning for life's sweetest gatherings.
+          </p>
+
+          <div class="hero-cta reveal" data-reveal="up" style="--delay: 240ms">
+            <a href="#collection" class="btn btn-primary" data-cakes-nav="true">Explore Signature Cakes</a>
+            <a href="#full-menu" class="btn btn-soft">View Daily Menu</a>
+          </div>
+
+          <div class="hero-highlights reveal" data-reveal="up" style="--delay: 320ms">
+            <div class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">✿</span>
+              <span>100% Natural Pastel Tints</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">♡</span>
+              <span>Local Pickup &amp; Nationwide Shipping</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">✦</span>
+              <span>GF, Vegan &amp; Nut-Free Options</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame reveal" data-reveal="clip" style="--delay: 120ms">
+            <div class="hero-img-parallax" data-parallax="0.1">
+              <img src="https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856922/roer7l6fbdl18df8uylo.jpg"
+                alt="Two-tier pastel blush pink and ivory buttercream celebration cake adorned with garden roses and macarons"
+                class="hero-img" width="1200" height="900" />
+            </div>
+          </div>
+
+          <a href="#collection" class="scroll-cue" data-cakes-nav="true" aria-label="Scroll to cake collection">
+            <span class="scroll-cue-text">Scroll to savor</span>
+            <span class="scroll-cue-line"></span>
+          </a>
+    </section>
+
+    <!-- Pastel Marquee Ribbon -->
+    <section class="marquee-band" aria-label="Atelier Specialties">
+      <div class="marquee-track" id="marqueeTrack">
+        <div class="marquee-group">
+          <span>Swiss Meringue Buttercream</span><span class="sep">✦</span>
+          <span>Pressed Edible Botanicals</span><span class="sep">✦</span>
+          <span>Sicilian Pistachio</span><span class="sep">✦</span>
+          <span>Madagascar Vanilla Bean</span><span class="sep">✦</span>
+          <span>Hand-Piped Every Morning</span><span class="sep">✦</span>
+          <span>Seasonal Berry Compotes</span><span class="sep">✦</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Swiss Meringue Buttercream</span><span class="sep">✦</span>
+          <span>Pressed Edible Botanicals</span><span class="sep">✦</span>
+          <span>Sicilian Pistachio</span><span class="sep">✦</span>
+          <span>Madagascar Vanilla Bean</span><span class="sep">✦</span>
+          <span>Hand-Piped Every Morning</span><span class="sep">✦</span>
+          <span>Seasonal Berry Compotes</span><span class="sep">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Press / As Featured In Strip -->
+    <section class="press-strip" aria-label="Press Recognition">
+      <div class="container press-inner reveal" data-reveal="up">
+        <span class="press-label">As Featured In</span>
+        <div class="press-logos">
+          <span class="press-logo press-nyt">The New York Times</span>
+          <span class="press-logo press-vogue">VOGUE</span>
+          <span class="press-logo press-fw">FOOD &amp; WINE</span>
+          <span class="press-logo press-to">Time Out</span>
+          <span class="press-logo press-se">Serious Eats</span>
+          <span class="press-logo press-ba">bon appétit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Cake Collection -->
+    <section class="section collection-section" id="collection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag reveal" data-reveal="up">The Signature Cakes</span>
+            <h2 class="section-title reveal" data-reveal="up" style="--delay: 80ms">
+              Delicate Layers, <em>Seasonal Flavors</em>
+            </h2>
+          </div>
+
+          <div class="filter-controls reveal" data-reveal="up" style="--delay: 140ms">
+            <div class="filter-tabs" role="tablist" aria-label="Filter cakes by category">
+              <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true" type="button">All
+                Cakes</button>
+              <button class="filter-tab" data-filter="floral" role="tab" aria-selected="false" type="button">Floral
+                &amp; Fruit</button>
+              <button class="filter-tab" data-filter="nutty" role="tab" aria-selected="false" type="button">Nutty &amp;
+                Rich</button>
+              <button class="filter-tab" data-filter="celebration" role="tab" aria-selected="false"
+                type="button">Celebration</button>
+            </div>
+
+            <!-- Dietary & Allergen Filter Pills -->
+            <div class="dietary-bar" role="group" aria-label="Filter by dietary preference">
+              <span class="dietary-label">Dietary:</span>
+              <button class="dietary-pill active" data-dietary="all" type="button" aria-pressed="true">Any</button>
+              <button class="dietary-pill" data-dietary="gf" type="button" aria-pressed="false">Gluten-Free</button>
+              <button class="dietary-pill" data-dietary="nf" type="button" aria-pressed="false">Nut-Free</button>
+              <button class="dietary-pill" data-dietary="v" type="button" aria-pressed="false">Vegan Option</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cake-grid" id="cakeGrid">
+          <article class="cake-card reveal" data-reveal="up" data-category="floral" data-dietary="gf nf"
+            data-id="strawberry" style="--card-tint: var(--pastel-rose); --delay: 0ms">
+            <div class="cake-media">
+              <img src="https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856920/zdrfijovko67qb6a0lks.jpg"
+                alt="Strawberry Rose Champagne Cake" loading="lazy" />
+              <span class="cake-tag">Bestseller</span>
+              <button class="quick-view-btn" type="button" data-open-modal="strawberry">Quick View</button>
+            </div>
+            <div class="cake-body">
+              <div class="cake-meta">
+                <span>Floral &amp; Fruit</span>
+                <span>Serves 8–10</span>
+              </div>
+              <h3 class="cake-name">Strawberry Rose Champagne</h3>
+              <p class="cake-desc">Velvety vanilla chiffon soaked in rosé syrup, wild strawberry compote, and whipped
+                mascarpone buttercream.</p>
+              <div class="dietary-tags">
+                <span class="diet-badge diet-gf" title="Gluten-Free option available">GF Option</span>
+                <span class="diet-badge diet-nf" title="Made without tree nuts or peanuts">Nut-Free</span>
+              </div>
+              <div class="cake-foot">
+                <span class="cake-price">$68</span>
+                <button class="btn btn-soft btn-sm add-direct-btn" type="button" data-add-cake="strawberry">Add to
+                  Box</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cake-card reveal" data-reveal="up" data-category="nutty" data-dietary="gf" data-id="pistachio"
+            style="--card-tint: var(--pastel-sage); --delay: 80ms">
+            <div class="cake-media">
+              <img src="https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856919/fg8fwhxdm6iyiqyb9taw.jpg"
+                alt="Sicilian Pistachio and Raspberry Rose Cake" loading="lazy" />
+              <span class="cake-tag">Chef's Pick</span>
+              <button class="quick-view-btn" type="button" data-open-modal="pistachio">Quick View</button>
+            </div>
+            <div class="cake-body">
+              <div class="cake-meta">
+                <span>Nutty &amp; Rich</span>
+                <span>Serves 8–10</span>
+              </div>
+              <h3 class="cake-name">Sicilian Pistachio &amp; Raspberry</h3>
+              <p class="cake-desc">Roasted Bronte pistachio sponge layered with tart raspberry jam, pale sage pistachio
+                cream, and rose petals.</p>
+              <div class="dietary-tags">
+                <span class="diet-badge diet-gf" title="Gluten-Free option available">GF Option</span>
+                <span class="diet-badge diet-info">Contains Tree Nuts</span>
+              </div>
+              <div class="cake-foot">
+                <span class="cake-price">$74</span>
+                <button class="btn btn-soft btn-sm add-direct-btn" type="button" data-add-cake="pistachio">Add to
+                  Box</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cake-card reveal" data-reveal="up" data-category="floral" data-dietary="gf nf v"
+            data-id="lemon" style="--card-tint: var(--pastel-butter); --delay: 160ms">
+            <div class="cake-media">
+              <img src="https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856918/fsvluxdb3xl2td0tf5uu.jpg"
+                alt="Honey Lemon Elderflower Cake" loading="lazy" />
+              <span class="cake-tag">Bright &amp; Zesty</span>
+              <button class="quick-view-btn" type="button" data-open-modal="lemon">Quick View</button>
+            </div>
+            <div class="cake-body">
+              <div class="cake-meta">
+                <span>Floral &amp; Fruit</span>
+                <span>Serves 8–10</span>
+              </div>
+              <h3 class="cake-name">Honey Lemon Elderflower</h3>
+              <p class="cake-desc">Amalfi lemon curd folded between elderflower-brushed sponge, finished in whipped
+                wildflower honey frosting.</p>
+              <div class="dietary-tags">
+                <span class="diet-badge diet-gf">GF Option</span>
+                <span class="diet-badge diet-nf">Nut-Free</span>
+                <span class="diet-badge diet-v">Vegan Option</span>
+              </div>
+              <div class="cake-foot">
+                <span class="cake-price">$64</span>
+                <button class="btn btn-soft btn-sm add-direct-btn" type="button" data-add-cake="lemon">Add to
+                  Box</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cake-card reveal" data-reveal="up" data-category="floral" data-dietary="nf v"
+            data-id="lavender" style="--card-tint: var(--pastel-lavender); --delay: 0ms">
+            <div class="cake-media">
+              <img src="https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856917/zstxglih2wdxrg4qdbzz.jpg"
+                alt="Earl Grey Lavender Blackberry Cake" loading="lazy" />
+              <span class="cake-tag">Seasonal</span>
+              <button class="quick-view-btn" type="button" data-open-modal="lavender">Quick View</button>
+            </div>
+            <div class="cake-body">
+              <div class="cake-meta">
+                <span>Floral &amp; Fruit</span>
+                <span>Serves 8–10</span>
+              </div>
+              <h3 class="cake-name">Earl Grey &amp; Lavender Berry</h3>
+              <p class="cake-desc">Bergamot tea-infused layers paired with crushed blackberry compote and whisper-light
+                lilac vanilla bean cream.</p>
+              <div class="dietary-tags">
+                <span class="diet-badge diet-nf">Nut-Free</span>
+                <span class="diet-badge diet-v">Vegan Option</span>
+              </div>
+              <div class="cake-foot">
+                <span class="cake-price">$70</span>
+                <button class="btn btn-soft btn-sm add-direct-btn" type="button" data-add-cake="lavender">Add to
+                  Box</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cake-card reveal" data-reveal="up" data-category="nutty" data-dietary="gf" data-id="chocolate"
+            style="--card-tint: var(--pastel-peach); --delay: 80ms">
+            <div class="cake-media">
+              <img src="https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856917/gaikto0vdjlsfgh8taeg.jpg"
+                alt="White Chocolate Hazelnut Praline Cake" loading="lazy" />
+              <span class="cake-tag">Indulgent</span>
+              <button class="quick-view-btn" type="button" data-open-modal="chocolate">Quick View</button>
+            </div>
+            <div class="cake-body">
+              <div class="cake-meta">
+                <span>Nutty &amp; Rich</span>
+                <span>Serves 10–12</span>
+              </div>
+              <h3 class="cake-name">White Chocolate Praline</h3>
+              <p class="cake-desc">Caramelized Piedmont hazelnut crunch tucked inside toasted almond sponge with ivory
+                Valrhona ganache drip.</p>
+              <div class="dietary-tags">
+                <span class="diet-badge diet-gf">GF Option</span>
+                <span class="diet-badge diet-info">Contains Hazelnuts</span>
+              </div>
+              <div class="cake-foot">
+                <span class="cake-price">$76</span>
+                <button class="btn btn-soft btn-sm add-direct-btn" type="button" data-add-cake="chocolate">Add to
+                  Box</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cake-card reveal" data-reveal="up" data-category="celebration" data-dietary="gf nf v"
+            data-id="wedding" style="--card-tint: var(--pastel-blush); --delay: 160ms">
+            <div class="cake-media">
+              <img src="https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856921/imesy7vxphwq2j6zgrlh.jpg"
+                alt="Botanical Pressed Flower Three-Tier Celebration Cake" loading="lazy" />
+              <span class="cake-tag">Three-Tier</span>
+              <button class="quick-view-btn" type="button" data-open-modal="wedding">Quick View</button>
+            </div>
+            <div class="cake-body">
+              <div class="cake-meta">
+                <span>Celebration</span>
+                <span>Serves 35–45</span>
+              </div>
+              <h3 class="cake-name">Botanical Garden Tiered</h3>
+              <p class="cake-desc">Our signature pressed-flower multi-tier centerpiece tailored in your chosen pastel
+                palette and seasonal fillings.</p>
+              <div class="dietary-tags">
+                <span class="diet-badge diet-gf">GF</span>
+                <span class="diet-badge diet-nf">NF</span>
+                <span class="diet-badge diet-v">Vegan Tailorable</span>
+              </div>
+              <div class="cake-foot">
+                <span class="cake-price">$220</span>
+                <button class="btn btn-soft btn-sm add-direct-btn" type="button" data-add-cake="wedding">Add to
+                  Box</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-filter-state" id="emptyFilterState" hidden>
+          <p>No signature cakes match that exact filter combination — every flavor can still be tailored in our Custom
+            Atelier!</p>
+          <button type="button" class="btn btn-soft btn-sm" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Daily Patisserie & Café Menu -->
+    <section class="section menu-section" id="full-menu">
+      <div class="container">
+        <div class="menu-board reveal" data-reveal="up">
+          <div class="menu-board-head">
+            <div>
+              <span class="section-tag">Baked Fresh Every Morning</span>
+              <h2 class="section-title">The Daily <em>Patisserie Menu</em></h2>
+              <p class="section-subtitle">
+                Stop into our sunlit Willowbrook counter or add slices, flaky viennoiserie, macaron gift boxes, and
+                botanical lattes straight to your order.
+              </p>
+            </div>
+
+            <div class="menu-legend" aria-label="Dietary Key">
+              <span><i class="diet-dot dot-gf"></i> GF = Gluten-Free</span>
+              <span><i class="diet-dot dot-v"></i> V = Vegan</span>
+              <span><i class="diet-dot dot-nf"></i> NF = Nut-Free</span>
+            </div>
+          </div>
+
+          <div class="menu-tabs" id="menuTabsBar" role="tablist" aria-label="Patisserie Menu Categories">
+            <button type="button" class="menu-tab active" data-menu-cat="all" role="tab" aria-selected="true">All Menu
+              (4×4)</button>
+            <button type="button" class="menu-tab" data-menu-cat="slices" role="tab" aria-selected="false">Cake Slices
+              &amp; Petit Gâteaux</button>
+            <button type="button" class="menu-tab" data-menu-cat="pastries" role="tab" aria-selected="false">Morning
+              Pastries</button>
+            <button type="button" class="menu-tab" data-menu-cat="cupcakes" role="tab" aria-selected="false">Cupcakes
+              &amp; Macarons</button>
+            <button type="button" class="menu-tab" data-menu-cat="seasonal" role="tab" aria-selected="false">✦ Winter
+              &amp; Holiday</button>
+            <button type="button" class="menu-tab" data-menu-cat="drinks" role="tab" aria-selected="false">Coffee &amp;
+              Botanical Teas</button>
+          </div>
+
+          <div class="dietary-bar menu-dietary-bar" id="menuDietaryBar" role="group"
+            aria-label="Filter daily menu by dietary preference">
+            <span class="dietary-label">Dietary:</span>
+            <button class="dietary-pill menu-dietary-pill active" data-menu-dietary="all" type="button"
+              aria-pressed="true">Any</button>
+            <button class="dietary-pill menu-dietary-pill" data-menu-dietary="gf" type="button"
+              aria-pressed="false">Gluten-Free</button>
+            <button class="dietary-pill menu-dietary-pill" data-menu-dietary="nf" type="button"
+              aria-pressed="false">Nut-Free</button>
+            <button class="dietary-pill menu-dietary-pill" data-menu-dietary="v" type="button"
+              aria-pressed="false">Vegan Option</button>
+          </div>
+
+          <div class="menu-items-grid" id="menuItemsGrid" aria-live="polite">
+            <!-- Populated dynamically by script.js -->
+          </div>
+
+          <div class="empty-filter-state" id="emptyMenuFilterState" hidden>
+            <p>No menu items in this category match that dietary filter — try another dietary option or browse All Menu!
+            </p>
+            <button type="button" class="btn btn-soft btn-sm" id="resetMenuDietaryBtn">Show All Dietary Options</button>
+          </div>
+
+          <div class="menu-board-foot">
+            <p class="menu-allergen-note">
+              Please note: Our kitchen handles wheat, dairy, eggs, and tree nuts. Dedicated nut-free &amp; gluten-free
+              prep zones are used for tagged items.
+            </p>
+            <button type="button" class="btn btn-soft btn-sm" id="printMenuBtn">Print / Save Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-Driven Atelier Craft Story -->
+    <section class="section atelier-section" id="atelier">
+      <div class="container atelier-grid">
+        <div class="atelier-sticky">
+          <div class="atelier-photo-wrap reveal" data-reveal="clip">
+            <img src="https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856916/ntyi9gr9tdrxcqtzgavc.jpg"
+              alt="Pastry chef piping blush pastel buttercream rosettes onto a fresh cake in a sunlit kitchen"
+              class="atelier-photo" loading="lazy" />
+            <div class="atelier-caption">
+              <span>5:30 AM · Sunlit Patisserie</span>
+              <strong>Piped by hand, never frozen</strong>
+            </div>
+          </div>
+
+          <div class="stats-strip reveal" data-reveal="up" style="--delay: 120ms">
+            <div class="stat-box">
+              <span class="stat-num" data-counter="18400" data-suffix="+">0</span>
+              <span class="stat-label">Cakes Crafted</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" data-counter="100" data-suffix="%">0</span>
+              <span class="stat-label">Natural Tints</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" data-counter="24" data-suffix="h">0</span>
+              <span class="stat-label">Fresh Guarantee</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="atelier-steps">
+          <div class="atelier-intro reveal" data-reveal="up">
+            <span class="section-tag">Our Philosophy</span>
+            <h2 class="section-title">Slow Baking, <em>Lighter Sweetness</em></h2>
+            <p class="section-subtitle" id="storeAboutText">
+              We believe a celebration cake should taste even better than it photographs—cloud-soft, gently sweet, and
+              perfumed with real orchard fruit and botanicals.
+            </p>
+          </div>
+
+          <div class="craft-step is-active" data-step="1">
+            <span class="step-num">01</span>
+            <h3>Whipped at Dawn</h3>
+            <p>
+              Every sponge is whisked in small batches before sunrise using pasture-raised eggs, organic cultured
+              butter, and whole Madagascar vanilla pods—giving each slice a tender, melt-on-the-tongue crumb.
+            </p>
+          </div>
+
+          <div class="craft-step" data-step="2">
+            <span class="step-num">02</span>
+            <h3>Pastels Straight From Nature</h3>
+            <p>
+              Our dreamy rose, pistachio, lilac, and butter-yellow palettes come exclusively from freeze-dried
+              strawberries, matcha, blue butterfly pea, hibiscus, and Sicilian nuts—never synthetic dyes.
+            </p>
+          </div>
+
+          <div class="craft-step" data-step="3">
+            <span class="step-num">03</span>
+            <h3>Finished Like a Bouquet</h3>
+            <p>
+              Each cake is palette-knife textured, crowned with organic edible blooms from local flower farms, and boxed
+              in our ribbon-tied blush hatboxes ready for your table.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bespoke Weddings & Celebrations Feature -->
+    <section class="section bespoke-section" id="bespoke">
+      <div class="container bespoke-card">
+        <div class="bespoke-visual">
+          <div class="bespoke-arch reveal" data-reveal="clip">
+            <div class="bespoke-parallax" data-parallax="0.09">
+              <img src="https://res.cloudinary.com/do6v2ghbb/image/upload/v1797856921/imesy7vxphwq2j6zgrlh.jpg"
+                alt="Three-tier pastel wedding cake with pressed edible flowers" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bespoke-copy">
+          <span class="section-tag reveal" data-reveal="up">Weddings &amp; Milestones</span>
+          <h2 class="section-title reveal" data-reveal="up" style="--delay: 80ms">
+            Bespoke Tiers for <em>Unforgettable Tables</em>
+          </h2>
+          <p class="bespoke-text reveal" data-reveal="up" style="--delay: 140ms">
+            From intimate garden bridal showers to 200-guest receptions, our pastry artists collaborate with your
+            florist and color story to design an edible centerpiece.
+          </p>
+
+          <ul class="bespoke-perks reveal" data-reveal="up" style="--delay: 200ms">
+            <li>
+              <span class="perk-dot" style="background: var(--pastel-rose-deep);"></span>
+              Private 6-flavor seasonal tasting boxes delivered to your door
+            </li>
+            <li>
+              <span class="perk-dot" style="background: var(--pastel-sage-deep);"></span>
+              Custom pastel buttercream matching to your linen &amp; floral swatches
+            </li>
+            <li>
+              <span class="perk-dot" style="background: var(--pastel-lavender-deep);"></span>
+              White-glove chilled venue delivery &amp; floral table styling
+            </li>
+          </ul>
+
+          <div class="bespoke-actions reveal" data-reveal="up" style="--delay: 260ms">
+            <a href="#customizer" class="btn btn-primary" data-custom-nav="true">Start Your Custom Inquiry</a>
+            <button class="btn btn-soft" type="button" id="addTastingBoxBtn">Order Tasting Box ($42)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corporate Catering & Wholesale (Admin-Controlled) -->
+    <section class="section b2b-section" id="catering-gifting">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-tag reveal" data-reveal="up">Events &amp; Partners</span>
+          <h2 class="section-title reveal" data-reveal="up" style="--delay: 80ms">
+            Catering &amp; <em>Wholesale</em>
+          </h2>
+          <p class="section-subtitle reveal" data-reveal="up" style="--delay: 140ms">
+            Bring <span th:text="${client.businessName}">Crème &amp; Crumb</span> to your office mornings, private celebrations, and boutique hospitality programs.
+          </p>
+        </div>
+
+        <div class="b2b-grid b2b-grid-single">
+          <!-- Catering & Wholesale Card -->
+          <div class="b2b-card b2b-card-catering reveal" data-reveal="up">
+            <div class="b2b-badge" id="cateringBadge">Office &amp; B2B Partners</div>
+            <h3 id="cateringTitle">Corporate Catering &amp; Wholesale</h3>
+            <p id="cateringDesc">
+              Curated pastry platters for studio breakfasts, custom logo cupcakes for product launches, and daily
+              morning wholesale deliveries for boutique cafés &amp; hotels.
+            </p>
+            <ul class="b2b-list" id="cateringHighlightsList">
+              <li><strong>Office Breakfast Platters:</strong> Starting at 12 guests ($135+) with chilled setup</li>
+              <li><strong>Branded Corporate Gifting:</strong> Custom ribbon colors, edible logos &amp; nationwide drops
+              </li>
+              <li><strong>Café &amp; Hotel Wholesale:</strong> Fresh daily viennoiserie &amp; signature cake slices</li>
+            </ul>
+            <div class="b2b-actions">
+              <button type="button" class="btn btn-primary" id="openCateringModalBtn">Inquire for Catering /
+                Wholesale</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Custom Cake Builder -->
+    <section class="section customizer-section" id="customizer">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-tag reveal" data-reveal="up">Custom Atelier</span>
+          <h2 class="section-title reveal" data-reveal="up" style="--delay: 80ms">
+            Dream Up Your <em>Custom Cake</em>
+          </h2>
+          <p class="section-subtitle reveal" data-reveal="up" style="--delay: 140ms">
+            Choose your pastel shade, size, and flavor pairing below for an instant estimate and reservation request.
+          </p>
+        </div>
+
+        <div class="customizer-grid reveal" data-reveal="up" style="--delay: 180ms">
+          <!-- Live Visual Preview Card -->
+          <div class="preview-panel" id="previewPanel" style="--preview-accent: #f4d8dc;">
+            <div class="preview-badge">Live Pastel Preview</div>
+            <div class="cake-illustration" aria-hidden="true">
+              <div class="cake-topper">✿ ✦ ✿</div>
+              <div class="cake-tier tier-top" id="tierTop"></div>
+              <div class="cake-tier tier-mid" id="tierMid"></div>
+              <div class="cake-tier tier-base" id="tierBase"></div>
+              <div class="cake-stand"></div>
+            </div>
+            <div class="preview-summary">
+              <h3 id="previewTitle">6" Classic · Blush Rose</h3>
+              <p id="previewFlavor">Strawberry Rose Champagne · Vanilla Bean Buttercream</p>
+              <div class="preview-price-row">
+                <span>Estimated Total</span>
+                <strong id="previewPrice">$78</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Configuration Form -->
+          <form class="custom-form" id="customCakeForm">
+            <div class="form-group">
+              <label class="form-label">1. Choose Pastel Palette</label>
+              <div class="swatch-row" id="swatchRow" role="radiogroup" aria-label="Pastel color palette">
+                <button type="button" class="swatch active" data-color="#f4d8dc" data-name="Blush Rose"
+                  style="--sw: #f4d8dc;" aria-pressed="true" title="Blush Rose">
+                  <span>Blush</span>
+                </button>
+                <button type="button" class="swatch" data-color="#dce7dc" data-name="Pistachio Sage"
+                  style="--sw: #dce7dc;" aria-pressed="false" title="Pistachio Sage">
+                  <span>Sage</span>
+                </button>
+                <button type="button" class="swatch" data-color="#fbf0cc" data-name="Lemon Butter"
+                  style="--sw: #fbf0cc;" aria-pressed="false" title="Lemon Butter">
+                  <span>Butter</span>
+                </button>
+                <button type="button" class="swatch" data-color="#e8e0f2" data-name="Lavender Mist"
+                  style="--sw: #e8e0f2;" aria-pressed="false" title="Lavender Mist">
+                  <span>Lilac</span>
+                </button>
+                <button type="button" class="swatch" data-color="#f7efe8" data-name="Ivory Pearl" style="--sw: #f7efe8;"
+                  aria-pressed="false" title="Ivory Pearl">
+                  <span>Ivory</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">2. Select Size &amp; Tiers</label>
+              <div class="size-pills" id="sizePillsRow" role="radiogroup" aria-label="Cake size">
+                <button type="button" class="size-pill active" data-size='6" Classic' data-tiers="1" data-price="78">
+                  <strong>6" Classic</strong>
+                  <span>8–10 guests · $78</span>
+                </button>
+                <button type="button" class="size-pill" data-size='8" Gathering' data-tiers="2" data-price="118">
+                  <strong>8" Gathering</strong>
+                  <span>16–20 guests · $118</span>
+                </button>
+                <button type="button" class="size-pill" data-size="Two-Tier" data-tiers="3" data-price="235">
+                  <strong>Two-Tier</strong>
+                  <span>35–45 guests · $235</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="flavorSelect" class="form-label">3. Flavor Pairing</label>
+                <select id="flavorSelect" class="form-input">
+                  <option value="Strawberry Rose Champagne · Vanilla Bean Buttercream">Strawberry Rose Champagne
+                  </option>
+                  <option value="Sicilian Pistachio · Tart Raspberry Compote">Sicilian Pistachio &amp; Raspberry
+                  </option>
+                  <option value="Honey Lemon Curd · Elderflower Cream">Honey Lemon Elderflower</option>
+                  <option value="Earl Grey Chiffon · Lavender Blackberry">Earl Grey &amp; Lavender Berry</option>
+                  <option value="Toasted Hazelnut · Ivory White Chocolate">White Chocolate Praline</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="eventDate" class="form-label">4. Event Date</label>
+                <input type="date" id="eventDate" class="form-input" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guestName" class="form-label">Your Name</label>
+                <input type="text" id="guestName" class="form-input" placeholder="e.g., Clara Bennett" required />
+              </div>
+              <div class="form-group">
+                <label for="guestEmail" class="form-label">Email Address</label>
+                <input type="email" id="guestEmail" class="form-input" placeholder="clara@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-group" id="cakeInscriptionGroup">
+              <label for="cakeInscription" class="form-label">Dietary Request or Ribbon Note (Optional)</label>
+              <input type="text" id="cakeInscription" class="form-input"
+                placeholder="e.g., Gluten-Free · Happy Birthday Maya ✿" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Request Custom Cake Reservation</button>
+            <p class="form-footnote">No upfront charge — our pastry concierge replies within 4 hours to confirm details.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials / Love Notes -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-tag reveal" data-reveal="up">Sweet Words</span>
+          <h2 class="section-title reveal" data-reveal="up" style="--delay: 80ms">
+            Loved by <em>Every Table</em>
+          </h2>
+          <div class="reveal" data-reveal="up" style="margin-top:1.1rem; --delay: 140ms">
+            <button type="button" class="btn btn-soft btn-sm" id="openReviewModalBtn">✦ Write a Review</button>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid">
+          <blockquote class="review-card reveal" data-reveal="up"
+            style="--review-bg: var(--pastel-rose-soft); --delay: 0ms">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <p>“The Strawberry Rose Champagne cake looked straight out of a magazine, and somehow tasted even dreamier.
+              Not overly sweet—our guests asked for seconds.”</p>
+            <footer>
+              <strong>Elena M.</strong>
+              <span>Bridal Shower · 8" Gathering</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="review-card reveal" data-reveal="up"
+            style="--review-bg: var(--pastel-sage-soft); --delay: 100ms">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <p>“That Sicilian Pistachio &amp; Raspberry cake is pure magic. The pale sage buttercream matched our garden
+              brunch effortlessly and arrived chilled in a ribbon box.”</p>
+            <footer>
+              <strong>Hannah &amp; Leo</strong>
+              <span>Anniversary Brunch</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="review-card reveal" data-reveal="up"
+            style="--review-bg: var(--pastel-lavender-soft); --delay: 200ms">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <p>“Ordered the three-tier Botanical cake for our micro-wedding. Every pressed flower was placed with such
+              care—it became the centerpiece of our photos.”</p>
+            <footer>
+              <strong>Sophia R.</strong>
+              <span>Garden Wedding · Three-Tier</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Allergen Guide Accordion -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal" data-reveal="up">
+          <span class="section-tag">Good to Know</span>
+          <h2 class="section-title">FAQ &amp; <em>Allergen Guide</em></h2>
+          <p class="section-subtitle">
+            Everything you need to know about ordering notice, dietary accommodations, chilled delivery, and caring for
+            your cake.
+          </p>
+          <div class="faq-contact-box">
+            <strong>Still have a question?</strong>
+            <p>Call our pastry desk at <a th:href="${telHref}" th:text="${client.phone}" href="tel:+12125550194">(212) 555-0194</a> or email <a th:href="'mailto:' + ${client.email}" th:text="${client.email}" href="mailto:hello@cremeandcrumb.com">hello@cremeandcrumb.com</a>.</p>
+          </div>
+        </div>
+
+        <div class="faq-list reveal" id="faqList" data-reveal="up" style="--delay: 100ms">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Do you offer Gluten-Free, Vegan, or Nut-Free cakes?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>
+                Yes! Several signature cakes (including Honey Lemon Elderflower, Strawberry Rose Champagne, and Earl
+                Grey Lavender) can be prepared gluten-free, nut-free, or 100% plant-based using organic oat cream and
+                house-made fruit compotes. While we use dedicated prep zones for allergen orders, please note our
+                kitchen does process wheat, dairy, eggs, and tree nuts.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How much advance notice is needed for custom or same-day cakes?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>
+                We bake a curated selection of 6" signature cakes every morning for walk-in and same-day local pickup
+                until sold out. For custom pastel palettes, inscriptions, or 8" sizes, we recommend 48–72 hours' notice.
+                Multi-tier wedding and bespoke event cakes should ideally be reserved 3–6 weeks in advance.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do you offer local delivery and nationwide shipping?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>
+                We deliver chilled across the metro area via white-glove courier Tuesday through Sunday ($12 flat local
+                delivery, complimentary studio pickup). Our Seasonal Tasting Boxes, macaron tins, and select holiday
+                loaf cakes ship nationwide overnight in insulated pastel packaging.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How should I store and serve my buttercream cake?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>
+                Keep your cake refrigerated in its ribbon box until 45–60 minutes before slicing. Swiss meringue
+                buttercream tastes silkier and lighter at cool room temperature, and fresh botanicals stay crisp and
+                vibrant.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How do corporate catering and wholesale partnerships work?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>
+                We partner with creative studios, offices, hotels, and specialty coffee shops for recurring morning
+                pastry drops and event platters. Use the Catering &amp; Wholesale inquiry button above and our B2B
+                coordinator will send a seasonal wholesale line sheet within one business day.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Visit & Footer -->
+  <footer class="site-footer" id="visit">
+    <div class="container">
+      <div class="footer-top reveal" data-reveal="up">
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true">✦</span>
+            <span class="brand-text">
+              <span class="brand-name" th:text="${client.businessName}">Crème &amp; Crumb</span>
+              <span class="brand-sub">Atelier Patisserie</span>
+            </span>
+          </a>
+          <p>
+            A sunlit pastel cake shop devoted to light-as-air sponge, botanical buttercream, and unhurried celebrations.
+          </p>
+          <div class="social-links" id="storeSocialLinks">
+            <a th:href="'https://instagram.com/' + ${instagramHandle}" target="_blank" rel="noopener noreferrer" class="social-pill" id="storeInstagram" aria-label="Follow on Instagram" th:text="'Instagram @' + ${instagramHandle}">Instagram @cremeandcrumb</a>
+            <a th:href="${telHref}" class="social-pill" id="storePhone" th:text="${client.phone}">(212) 555-0194</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Visit the Atelier</h4>
+          <p id="storeAddress"><span th:text="${addressLine1}">214 Blossom Lane, Suite B</span><br /><span th:text="${addressLine2}">Willowbrook District, NY 10012</span></p>
+          <p id="storeHours">Tue – Fri: 8:30 AM – 6:30 PM<br />Sat – Sun: 9:00 AM – 7:00 PM<br />Mon: Private Event Prep
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#collection" data-cakes-nav="true">Signature Cakes</a></li>
+            <li><a href="#full-menu">Daily Patisserie Menu</a></li>
+            <li data-catering-nav="true"><a href="#catering-gifting">Catering &amp; Wholesale</a></li>
+            <li data-custom-nav="true"><a href="#customizer">Custom Cake Builder</a></li>
+            <li><a href="#faq">FAQ &amp; Allergen Guide</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="storeFooterMeta" th:text="'© 2026 ' + ${client.businessName} + ' · Accessibility Committed · Careers: ' + ${client.email}">© 2026 Crème &amp; Crumb Patisserie</span>
+        <div style="display:flex;align-items:center;gap:1.15rem">
+          <a th:href="${client.id > 0} ? @{/demo-cake-site/admin/{id}(id=${client.id})} : @{/demo-cake-site/admin}" href="/demo-cake-site/admin" class="back-top" style="color:var(--ink-muted);font-weight:600">Owner Console (Demo Admin)</a>
+          <a href="#top" class="back-top">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cake & Menu Item Detail Modal (with Side Slide Arrows) -->
+  <div class="modal-backdrop" id="cakeModalBackdrop" aria-hidden="true"></div>
+  <div class="modal-stage" id="cakeModalStage" aria-hidden="true">
+    <button class="modal-arrow modal-prev" id="modalPrevBtn" type="button" aria-label="Previous item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="cake-modal modal-in-stage" id="cakeModal" role="dialog" aria-modal="true"
+      aria-labelledby="modalCakeTitle" aria-hidden="true">
+      <button class="icon-close modal-close" id="closeCakeModal" type="button"
+        aria-label="Close item details">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img id="modalCakeImg" src="" alt="" />
+          <span class="modal-counter" id="modalCounter" hidden>1 / 16</span>
+        </div>
+        <div class="modal-info">
+          <span class="section-tag" id="modalCakeTag">Signature</span>
+          <h3 id="modalCakeTitle">Cake Name</h3>
+          <p class="modal-desc" id="modalCakeDesc"></p>
+          <div class="modal-notes" id="modalCakeNotes"></div>
+
+          <div class="modal-size-group">
+            <label class="form-label">Select Size</label>
+            <div class="modal-sizes" id="modalSizes"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="modalGiftNote" class="form-label">Optional Gift Card Message or Dietary Note</label>
+            <input type="text" id="modalGiftNote" class="form-input"
+              placeholder="e.g., Make Gluten-Free · Happy Anniversary!" />
+          </div>
+
+          <div class="modal-actions">
+            <strong class="modal-price" id="modalCakePrice">$68</strong>
+            <button type="button" class="btn btn-primary" id="modalAddToBox">Add to Cake Box</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="modal-arrow modal-next" id="modalNextBtn" type="button" aria-label="Next item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Catering & Wholesale Inquiry Modal -->
+  <div class="modal-backdrop" id="cateringModalBackdrop" aria-hidden="true"></div>
+  <div class="cake-modal catering-modal" id="cateringModal" role="dialog" aria-modal="true"
+    aria-labelledby="cateringModalTitle" aria-hidden="true">
+    <button class="icon-close modal-close" id="closeCateringModal" type="button"
+      aria-label="Close catering inquiry">&times;</button>
+    <div class="catering-modal-body">
+      <span class="section-tag">B2B &amp; Events Concierge</span>
+      <h3 id="cateringModalTitle">Catering &amp; Wholesale Inquiry</h3>
+      <p class="modal-desc">Tell us about your office gathering, corporate gifting drop, or café wholesale program and
+        we'll respond with tailored pricing within 1 business day.</p>
+
+      <form class="catering-form" id="cateringInquiryForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cateringType" class="form-label">Inquiry Type</label>
+            <select id="cateringType" class="form-input">
+              <option value="Corporate Catering">Office / Corporate Catering</option>
+              <option value="Wholesale Partnership">Café / Hotel Wholesale</option>
+              <option value="Corporate Gifting">Branded Corporate Gifting</option>
+              <option value="Private Event">Private Party / Shower</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cateringGuests" class="form-label">Estimated Guests / Weekly Units</label>
+            <input type="text" id="cateringGuests" class="form-input" placeholder="e.g., 45 guests" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cateringCompany" class="form-label">Company or Host Name</label>
+            <input type="text" id="cateringCompany" class="form-input" placeholder="e.g., Studio Solis" required />
+          </div>
+          <div class="form-group">
+            <label for="cateringEmail" class="form-label">Work Email</label>
+            <input type="email" id="cateringEmail" class="form-input" placeholder="events@company.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cateringNotes" class="form-label">Event Date &amp; Notes (Dietary, Branding, Delivery)</label>
+          <input type="text" id="cateringNotes" class="form-input"
+            placeholder="e.g., Dec 12 morning drop — mix of croissants, cake slices &amp; GF pastries" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Send Catering / Wholesale Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Write a Customer Review Modal -->
+  <div class="modal-backdrop" id="reviewModalBackdrop" aria-hidden="true"></div>
+  <div class="cake-modal catering-modal" id="reviewModal" role="dialog" aria-modal="true"
+    aria-labelledby="reviewModalTitle" aria-hidden="true">
+    <button class="icon-close modal-close" id="closeReviewModal" type="button"
+      aria-label="Close review form">&times;</button>
+    <div class="catering-modal-body">
+      <span class="section-tag">Sweet Words</span>
+      <h3 id="reviewModalTitle">Share Your Experience</h3>
+      <p class="modal-desc">Tell us about the cake or pastries from your table — published reviews appear right here on our storefront.</p>
+
+      <form class="catering-form" id="reviewSubmitForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reviewName" class="form-label">Your Name *</label>
+            <input type="text" id="reviewName" class="form-input" placeholder="e.g., Maya L." required />
+          </div>
+          <div class="form-group">
+            <label for="reviewOccasion" class="form-label">Occasion (Optional)</label>
+            <input type="text" id="reviewOccasion" class="form-input" placeholder="e.g., Birthday · Bridal Shower" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Rating *</label>
+          <div class="star-picker" id="reviewStarPicker" role="radiogroup" aria-label="Star rating">
+            <button type="button" class="star-btn active" data-star="1" aria-label="1 star">★</button>
+            <button type="button" class="star-btn active" data-star="2" aria-label="2 stars">★</button>
+            <button type="button" class="star-btn active" data-star="3" aria-label="3 stars">★</button>
+            <button type="button" class="star-btn active" data-star="4" aria-label="4 stars">★</button>
+            <button type="button" class="star-btn active" data-star="5" aria-label="5 stars">★</button>
+            <span class="star-picker-label" id="reviewStarLabel">5 / 5 stars</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reviewText" class="form-label">Your Review *</label>
+          <textarea id="reviewText" class="form-input" rows="3" placeholder="How did it look and taste?" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="submitReviewBtn">Submit Review</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cake Box (Cart) Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Your Cake Box" aria-hidden="true">
+    <div class="cart-head">
+      <div>
+        <h3>Your Cake Box</h3>
+        <span class="cart-sub" id="cartHeaderSub">Takeaway pickup &amp; chilled delivery</span>
+      </div>
+      <button class="icon-close" id="closeCartBtn" type="button" aria-label="Close Cake Box">&times;</button>
+    </div>
+
+    <div class="cart-perk-banner" id="cartComplimentaryBanner" hidden></div>
+    <div class="cart-offer-banner" id="cartOfferBanner" hidden></div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0</strong>
+      </div>
+      <div class="cart-row cart-row-discount" id="cartDiscountRow" hidden>
+        <span id="cartDiscountLabel">Offer Discount</span>
+        <strong id="cartDiscountAmount">−$0</strong>
+      </div>
+      <div class="cart-row cart-row-tax" id="cartTaxRow" hidden>
+        <span id="cartTaxLabel">Tax</span>
+        <strong id="cartTaxAmount">$0</strong>
+      </div>
+      <div class="cart-row cart-row-total" id="cartTotalRow" hidden>
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <p class="cart-shipping-note" id="storeDeliveryNote">Complimentary local studio pickup or $12 chilled courier.</p>
+
+      <!-- Order Mode Switcher (Takeaway vs Home Delivery) -->
+      <div class="order-mode-tabs" id="orderModeTabs" role="tablist" aria-label="Order fulfillment method">
+        <button type="button" class="order-mode-tab active" data-order-mode="takeaway" role="tab" aria-selected="true">
+          🛍 Takeaway (Pickup)
+        </button>
+        <button type="button" class="order-mode-tab" data-order-mode="delivery" role="tab" aria-selected="false">
+          🚚 Home Delivery
+        </button>
+      </div>
+
+      <!-- Takeaway Verification Form (Name + Phone -> Downloadable Receipt) -->
+      <div id="takeawayCheckoutBox">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:0.75rem">
+          <input type="text" id="cartCustomerName" class="form-input" placeholder="Your name *"
+            style="padding:0.58rem 0.75rem;font-size:0.84rem" />
+          <input type="tel" id="cartCustomerPhone" class="form-input" placeholder="Phone number *"
+            style="padding:0.58rem 0.75rem;font-size:0.84rem" />
+        </div>
+        <button type="button" class="btn btn-primary btn-full" id="checkoutBtn">Place Order</button>
+      </div>
+
+      <!-- Home Delivery Call Prompt -->
+      <div id="deliveryCallBox" class="delivery-call-box" hidden>
+        <p id="deliveryCallMessage">For home delivery, please call our bakery directly so we can confirm your address &amp; chilled courier time slot.</p>
+        <a th:href="${telHref}" class="btn btn-primary btn-full" id="deliveryCallBtn" th:text="'📞 Call ' + ${client.phone}">📞 Call (212) 555-0194</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Takeaway Downloadable Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModalBackdrop" aria-hidden="true"></div>
+  <div class="cake-modal catering-modal receipt-modal" id="receiptModal" role="dialog" aria-modal="true"
+    aria-labelledby="receiptModalTitle" aria-hidden="true">
+    <button class="icon-close modal-close" id="closeReceiptModal" type="button"
+      aria-label="Close receipt">&times;</button>
+    <div class="catering-modal-body">
+      <div class="receipt-card" id="receiptCard">
+        <div class="receipt-head">
+          <span class="section-tag">✦ Takeaway Pickup Receipt</span>
+          <h3 id="receiptModalTitle" style="margin:0.2rem 0 0.15rem" th:text="${client.businessName}">Crème &amp; Crumb</h3>
+          <p class="receipt-sub" id="receiptShopAddress" th:text="${client.address}">214 Blossom Lane, Suite B · Willowbrook District, NY 10012</p>
+        </div>
+
+        <div class="receipt-meta-grid">
+          <div><small>Order Code</small><strong id="receiptOrderCode">#CC-0000</strong></div>
+          <div><small>Booked On</small><strong id="receiptDateTime">—</strong></div>
+          <div><small>Customer Name</small><strong id="receiptCustomerName">—</strong></div>
+          <div><small>Phone Number</small><strong id="receiptCustomerPhone">—</strong></div>
+        </div>
+
+        <div class="receipt-items" id="receiptItemsList"></div>
+        <div class="receipt-totals" id="receiptTotalsBox"></div>
+        <div class="receipt-perk" id="receiptPerkNote" hidden></div>
+
+        <p class="receipt-verify-note">
+          Please show this receipt when picking up your order so our counter team can verify your name, order code, and phone number.
+        </p>
+      </div>
+
+      <div class="receipt-actions">
+        <button type="button" class="btn btn-primary" id="downloadReceiptPngBtn">⬇ Download Receipt (PNG)</button>
+        <button type="button" class="btn btn-soft" id="printReceiptBtn">🖨 Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script th:inline="javascript">
+    /*<![CDATA[*/
+    window.CLIENT_DATA = {
+      id: /*[[${client.id}]]*/ 0,
+      businessName: /*[[${client.businessName}]]*/ "Crème & Crumb",
+      tagline: /*[[${client.tagline}]]*/ "Handcrafted Daily. Baked with Love.",
+      phone: /*[[${client.phone}]]*/ "(212) 555-0194",
+      email: /*[[${client.email}]]*/ "hello@cremeandcrumb.com",
+      address: /*[[${client.address}]]*/ "214 Blossom Lane, Suite B, New York, NY 10012",
+      addressLine1: /*[[${addressLine1}]]*/ "214 Blossom Lane, Suite B",
+      addressLine2: /*[[${addressLine2}]]*/ "New York, NY 10012",
+      instagramHandle: /*[[${instagramHandle}]]*/ "cremeandcrumb"
+    };
+    /*]]>*/
+  </script>
+  <script th:src="@{/cake-demo/script.js?v=1}"></script>
+</body>
+
+</html>
