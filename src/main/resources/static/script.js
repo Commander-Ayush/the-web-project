@@ -405,6 +405,7 @@
         let bookingResetTimer = 0;
 
         const planValues = {
+            complete: "Complete (New Year Sale) - $249 setup + $119/mo",
             annual: "Annual - $1,995 setup + $75/mo for 12 months",
             loyalty: "Loyalty - $1,495 setup + $169/mo for 24 months"
         };

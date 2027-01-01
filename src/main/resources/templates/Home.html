@@ -36,7 +36,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap"
           rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/styles.css?v=2}">
 
 </head>
 
@@ -174,9 +174,12 @@
 
     <div class="plans-grid plans-grid-two reveal" style="grid-template-columns:minmax(0, 420px); justify-content:center;">
         <div class="plan-card featured">
+            <div class="plan-badge sale-badge">✦ New Year Sale · Valid Until Jan 7 Only ✦</div>
             <div class="plan-name">Complete Plan</div>
-            <div class="plan-price"><sup>$</sup>899</div>
-            <div class="plan-duration">one-time setup + $119/month maintenance</div>
+            <div class="plan-price-old"><s>$899</s> <span class="sale-save-tag">Save $650</span></div>
+            <div class="plan-price sale-price"><sup>$</sup>249</div>
+            <div class="plan-sale-note">New Year Sale Price — valid only till 7th Jan</div>
+            <div class="plan-duration">one-time setup + $119/month maintenance<br><strong>* Domain charge is taken separately</strong></div>
             <div class="plan-divider"></div>
             <ul class="plan-features">
                 <li>Customized website built around your brand</li>
@@ -185,10 +188,11 @@
                 <li>Corrective maintenance included</li>
                 <li>30 minutes of minor changes monthly</li>
                 <li>Ongoing support</li>
+                <li>Domain billed separately (transferred to your Hostinger account if you cancel)</li>
                 <li style="color:red">10% Discount on bank transfer</li>
                 <li style="color:red">$0 Cancellation Charge</li>
             </ul>
-            <a href="#" class="plan-btn solid" onclick="openModal('complete'); return false;">Get Started</a>
+            <a href="#" class="plan-btn solid" onclick="openModal('complete'); return false;">Claim $249 New Year Offer</a>
         </div>
     </div>
     <p class="section-desc" style="margin-top:24px; font-size:13px;">
@@ -328,7 +332,7 @@
                     <label for="plan">Preferred Plan</label>
                     <select id="plan" name="plan" required>
                         <option value="" disabled selected>Select a plan</option>
-                        <option value="Complete - $899 setup + $119/mo">Complete — $899 setup + $119/month</option>
+                        <option value="Complete (New Year Sale) - $249 setup + $119/mo">Complete (New Year Sale till Jan 7) — $249 setup + $119/month</option>
                         <option value="Not sure yet">Not sure yet — help me decide</option>
                     </select>
                 </div>
@@ -371,7 +375,8 @@
         <div style="font-size:14px; line-height:1.7; color:var(--black);">
             <p><strong>1. Plan and Pricing</strong><br>
                 All prices are in USD and exclude applicable taxes and approved third-party expenses. The Complete
-                Plan is a one-time setup fee of $899 plus a subscription of $119 per month. The domain is charged
+                Plan carries a standard one-time setup fee of $899 — discounted to $249 under the limited-time New
+                Year Sale (valid through January 7 only) — plus a subscription of $119 per month. The domain is charged
                 separately and is not included in the setup fee or the monthly subscription.</p>
 
             <p><strong>2. Setup Scope</strong><br>
@@ -432,11 +437,12 @@
                 $125 per hour with a one-hour minimum.</p>
 
             <p><strong>11. Domain and Intellectual Property</strong><br>
-                The domain is charged separately. Growth Multiplier registers, owns and manages the domain. The
-                customer may use it while the account remains active and paid. Transfer or ownership buyout requires a
-                separate written agreement, settlement of all invoices and any agreed transfer charge. The customer
-                owns its supplied brand materials and business data. Growth Multiplier retains its reusable source
-                code, architecture, backend, admin framework, templates, libraries and development tools.</p>
+                The domain charge is taken separately and is not included in the setup fee or monthly subscription.
+                While your plan is active, Growth Multiplier manages the domain configuration and DNS on your behalf.
+                If you decide to cancel this plan, your domain will be transferred directly to your Hostinger account
+                (subject to settlement of any outstanding invoices and standard registrar transfer eligibility rules).
+                The customer owns its supplied brand materials and business data. Growth Multiplier retains its
+                reusable source code, architecture, backend, admin framework, templates, libraries and development tools.</p>
 
             <p><strong>12. Billing, Late Payment and Suspension</strong><br>
                 The setup fee is due before work begins; the monthly subscription is billed in advance. Recurring
@@ -445,7 +451,8 @@
                 erase amounts already due.</p>
 
             <p><strong>13. Cancellation</strong><br>
-                Cancellation requires at least 30 days' written notice. On cancellation, outstanding invoices are due.</p>
+                Cancellation requires at least 30 days' written notice, with $0 cancellation charge. On cancellation,
+                any outstanding invoices are due, and the client's domain will be transferred to their Hostinger account.</p>
 
             <p><strong>14. Data, Availability and Acceptance</strong><br>
                 After all invoices are paid, the customer may request a reasonable export of booking, review and other
@@ -458,5 +465,5 @@
 </div>
 
 </body>
-<script th:src="@{/script.js}"></script>
+<script th:src="@{/script.js?v=2}"></script>
 </html>

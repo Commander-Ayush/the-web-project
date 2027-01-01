@@ -546,6 +546,55 @@ nav::after {
     text-transform: uppercase;
 }
 
+.plan-badge.sale-badge {
+    background: #111111;
+    color: #f6d365;
+    border-bottom: 1px solid #2b2b2b;
+    padding: 7px 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+}
+
+.plan-price-old {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+    font-size: 20px;
+    font-weight: 500;
+    color: #7a7a7a;
+}
+
+.plan-price-old s {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-decoration-color: #c92a2a;
+}
+
+.sale-save-tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #e6f6ec;
+    color: #166534;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.plan-price.sale-price {
+    color: #0b0b0b;
+}
+
+.plan-sale-note {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #b91c1c;
+    letter-spacing: 0.02em;
+}
+
 .plan-name {
     margin: 3px 0 22px;
     color: #bdbdbd;
